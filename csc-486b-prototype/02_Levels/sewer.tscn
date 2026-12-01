@@ -16,14 +16,11 @@
 [ext_resource type="Texture2D" uid="uid://dot818qjnr4ni" path="res://00_Assets/level_three_sprites/backgrounds/tunnel ladder.png" id="13_as4kl"]
 [ext_resource type="Texture2D" uid="uid://b7c5e1mopsoyc" path="res://00_Assets/level_three_sprites/backgrounds/upper ladder.png" id="14_gd04y"]
 [ext_resource type="Texture2D" uid="uid://c8otwkn1veqqj" path="res://00_Assets/level_three_sprites/backgrounds/walkables.png" id="15_t32kp"]
-[ext_resource type="Texture2D" uid="uid://doub6o46q0mpw" path="res://00_Assets/level_three_sprites/enemies/croc spritesheet.png" id="16_mcs3h"]
-[ext_resource type="Script" uid="uid://b01gepcou1e7i" path="res://03_Environment/croc_3.gd" id="18_p011d"]
 [ext_resource type="Texture2D" uid="uid://bittrx3vsljf0" path="res://00_Assets/empty.png" id="19_0ttu8"]
-[ext_resource type="Script" uid="uid://baoeknpdmpcpv" path="res://03_Environment/croc_2.gd" id="19_as4kl"]
-[ext_resource type="Script" uid="uid://cjavimnoplsh6" path="res://03_Environment/croc_1.gd" id="20_gd04y"]
 [ext_resource type="Shader" uid="uid://b3iqdd5v45gky" path="res://01_Source/crt.gdshader" id="21_t32kp"]
 [ext_resource type="PackedScene" uid="uid://bft7duup5ydrx" path="res://04_Animals/Rat.tscn" id="21_vdj1k"]
 [ext_resource type="PackedScene" uid="uid://cfwveiqckl1pj" path="res://04_Animals/Fly.tscn" id="22_uyuyv"]
+[ext_resource type="PackedScene" uid="uid://cgiv3o1i4dlxk" path="res://04_Animals/croc.tscn" id="23_uyuyv"]
 [ext_resource type="PackedScene" uid="uid://dv23gnu6gpobw" path="res://03_Environment/killbox.tscn" id="24_qjwx8"]
 [ext_resource type="PackedScene" uid="uid://b2pxjqr41ni8" path="res://03_Environment/ladder.tscn" id="25_qjwx8"]
 
@@ -104,179 +101,6 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -1705.0566, -171.47168, 0, 0, 0, 0, -1622.9435, -161.81128, 0, 0, 0, 0, -1664, -178.71698, 0, 0, 0, 0, -1685.7358, -82.11316, 0, 0, 0, 0, -1635.0189, -60.37732, 0, 0, 0, 0, -1625.3585, 21.7359, 0, 0, 0, 0, -1692.9812, 36.22644, 0, 0, 0, 0, -1625.3585, 128, 0, 0, 0, 0, -1683.3208, 210.11322, 0, 0, 0, 0, -1630.1887, 292.2265, 0, 0, 0, 0, -1678.4906, 364.67926, 0, 0, 0, 0, -1632.6038, 458.86798, 0, 0, 0, 0, -1673.6604, 521.66046, 0, 0, 0, 0, -1644.6793, 596.5284, 0, 0, 0, 0, -1668.8302, 739.01886, 0, 0, 0, 0, 1103.6982, 697.96234)
 }
 point_count = 16
-
-[sub_resource type="Animation" id="Animation_as4kl"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_gd04y"]
-resource_name = "idle"
-length = 0.6
-loop_mode = 1
-step = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
-}
-
-[sub_resource type="Animation" id="Animation_t32kp"]
-resource_name = "wait"
-length = 3.0000000000000004
-step = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.6, 0.90000004, 1.2, 1.5, 1.8000001, 2.1000001, 2.4, 2.7),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 2, 2, 2, 3, 0, 0, 0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_t32kp"]
-_data = {
-&"RESET": SubResource("Animation_as4kl"),
-&"idle": SubResource("Animation_gd04y"),
-&"wait": SubResource("Animation_t32kp")
-}
-
-[sub_resource type="Animation" id="Animation_vdj1k"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_uyuyv"]
-resource_name = "idle"
-length = 3.0000000000000004
-loop_mode = 1
-step = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_7fffk"]
-resource_name = "new_animation"
-
-[sub_resource type="Animation" id="Animation_qjwx8"]
-resource_name = "wait'"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_0ttu8"]
-_data = {
-&"RESET": SubResource("Animation_vdj1k"),
-&"idle": SubResource("Animation_uyuyv"),
-&"new_animation": SubResource("Animation_7fffk"),
-&"wait": SubResource("Animation_qjwx8")
-}
-
-[sub_resource type="Animation" id="Animation_0ttu8"]
-step = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [0, 1]
-}
-
-[sub_resource type="Animation" id="Animation_a4o3d"]
-resource_name = "idle"
-length = 3.0000000000000004
-loop_mode = 1
-step = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
-}
-
-[sub_resource type="Animation" id="Animation_bf81g"]
-resource_name = "wait"
-length = 2.0
-step = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [0, 3, 2]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_y8die"]
-_data = {
-&"RESET": SubResource("Animation_0ttu8"),
-&"idle": SubResource("Animation_a4o3d"),
-&"wait": SubResource("Animation_bf81g")
-}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1vivr"]
 shader = ExtResource("21_t32kp")
@@ -383,6 +207,21 @@ colcheck = "green"
 
 [node name="Foreground" type="Node" parent="." unique_id=1828279886]
 
+[node name="Croc" parent="Foreground" unique_id=1761755127 instance=ExtResource("23_uyuyv")]
+position = Vector2(436, 247)
+scale = Vector2(1.5, 1.5)
+animation_speed = 0.4
+
+[node name="Croc2" parent="Foreground" unique_id=2076870731 instance=ExtResource("23_uyuyv")]
+position = Vector2(592.36, 247)
+scale = Vector2(1.5, 1.5)
+animation_speed = 0.6
+
+[node name="Croc3" parent="Foreground" unique_id=605724049 instance=ExtResource("23_uyuyv")]
+position = Vector2(769.515, 247)
+scale = Vector2(1.5, 1.5)
+animation_speed = 0.3
+
 [node name="Exit" type="Area2D" parent="Foreground" unique_id=1794265350]
 position = Vector2(778, 619)
 
@@ -453,36 +292,6 @@ texture = ExtResource("19_0ttu8")
 position = Vector2(885, 118)
 enemyType = "fly"
 
-[node name="croc3" type="Sprite2D" parent="Foreground/creatures" unique_id=1490144237]
-position = Vector2(764, 233.00002)
-scale = Vector2(-1.5, 1.5)
-texture = ExtResource("16_mcs3h")
-hframes = 4
-script = ExtResource("18_p011d")
-
-[node name="croc3" type="AnimationPlayer" parent="Foreground/creatures/croc3" unique_id=1306434129]
-libraries/ = SubResource("AnimationLibrary_t32kp")
-
-[node name="croc2" type="Sprite2D" parent="Foreground/creatures" unique_id=1400561811]
-position = Vector2(599, 238)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("16_mcs3h")
-hframes = 4
-script = ExtResource("19_as4kl")
-
-[node name="croc2" type="AnimationPlayer" parent="Foreground/creatures/croc2" unique_id=1791235917]
-libraries/ = SubResource("AnimationLibrary_0ttu8")
-
-[node name="croc1" type="Sprite2D" parent="Foreground/creatures" unique_id=414409443]
-position = Vector2(437, 238.00002)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("16_mcs3h")
-hframes = 4
-script = ExtResource("20_gd04y")
-
-[node name="croc1" type="AnimationPlayer" parent="Foreground/creatures/croc1" unique_id=1317215569]
-libraries/ = SubResource("AnimationLibrary_y8die")
-
 [node name="Killbox" parent="Foreground/creatures" unique_id=80454015 instance=ExtResource("24_qjwx8")]
 position = Vector2(588, 349)
 scale = Vector2(32.443607, 6.679719)
@@ -492,18 +301,6 @@ scale = Vector2(32.443607, 6.679719)
 [node name="Obstacle" parent="Foreground/wallslop" unique_id=1817276322 instance=ExtResource("6_8icqo")]
 position = Vector2(34.000004, 297.99997)
 scale = Vector2(0.23029317, 3.1530163)
-
-[node name="Obstacle" parent="Foreground/wallslop/Obstacle" unique_id=1948706470 instance=ExtResource("6_8icqo")]
-position = Vector2(1741.2588, -30.764183)
-scale = Vector2(0.66140425, 0.33235204)
-
-[node name="Obstacle2" parent="Foreground/wallslop/Obstacle" unique_id=616049834 instance=ExtResource("6_8icqo")]
-position = Vector2(2422.9985, -9.51469)
-scale = Vector2(1.0087875, 0.33235204)
-
-[node name="Obstacle3" parent="Foreground/wallslop/Obstacle" unique_id=879649244 instance=ExtResource("6_8icqo")]
-position = Vector2(3213.2954, -23.152424)
-scale = Vector2(1.0087875, 0.33235204)
 
 [node name="Obstacle3" parent="Foreground/wallslop" unique_id=2038007764 instance=ExtResource("6_8icqo")]
 position = Vector2(226, 276)
