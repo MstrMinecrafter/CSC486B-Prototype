@@ -45,8 +45,8 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_65sm4"]
-radius = 4.8663783
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tg50i"]
+size = Vector2(6.25, 2.65625)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_le3yn"]
 size = Vector2(633, 62)
@@ -67,11 +67,12 @@ rotation = -0.0016722393
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Body" unique_id=555783141]
 sprite_frames = SubResource("SpriteFrames_65sm4")
 animation = &"walk"
-frame_progress = 0.6162526
+frame_progress = 0.38108003
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1143427331]
+position = Vector2(-1.9999981, 20.5)
 scale = Vector2(6.4, 6.4)
-shape = SubResource("CircleShape2D_65sm4")
+shape = SubResource("RectangleShape2D_tg50i")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1680971754]
 position = Vector2(-56, 9)
