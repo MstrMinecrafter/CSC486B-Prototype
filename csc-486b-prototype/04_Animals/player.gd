@@ -14,6 +14,8 @@ var on_ladder = false
 var climbing = false
 @export var check = "black"
 
+var dead = false
+
 func _ready() -> void:
 	add_to_group("player")
 	apply_colour()
@@ -22,8 +24,18 @@ func apply_colour() -> void:
 	sprite.material.set_shader_parameter("add_colour", colour)
 
 func update(delta: float):
+	if dead:
+		return
 	detect_overlaps()
 	move(delta)
+
+func die():
+	dead = true
+	sprite.play("die")
+	await sprite.animation_finished
+	var root = get_tree().root.get_node("Root") as Root
+	root.change_level(root.level_index)
+	
 
 func detect_overlaps():
 	blending_in = false
@@ -36,8 +48,7 @@ func detect_overlaps():
 		if overlap_parent is Wall and overlap_parent.colcheck == check:
 			blending_in = true
 		if (overlapping_area.name == "Body" and overlap_parent is Enemy and not blending_in) or overlap_parent is Killbox:
-			var root = get_tree().root.get_node("Root") as Root
-			root.change_level(root.level_index)
+			die()
 		if overlap_parent is ColourChanger:
 			colour = overlap_parent.colour
 			check = overlap_parent.colcheck

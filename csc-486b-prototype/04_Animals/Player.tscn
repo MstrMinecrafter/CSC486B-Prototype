@@ -102,7 +102,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oy148")
 }, {
-"duration": 1.0,
+"duration": 5.0,
 "texture": SubResource("AtlasTexture_kidkw")
 }, {
 "duration": 1.0,
@@ -111,7 +111,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hvxd3")
 }, {
-"duration": 1.0,
+"duration": 10.0,
 "texture": SubResource("AtlasTexture_6w6c6")
 }],
 "loop": 0,
@@ -188,9 +188,7 @@ material = SubResource("ShaderMaterial_7fffk")
 position = Vector2(0, -5)
 scale = Vector2(-0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_65sm4")
-animation = &"jump"
-frame = 3
-frame_progress = 1.0
+animation = &"die"
 
 [node name="WallBlendArea" type="Area2D" parent="." unique_id=271542887]
 
