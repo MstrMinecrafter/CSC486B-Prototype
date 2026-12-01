@@ -73,18 +73,18 @@ func climb(vertical: float) -> void:
 	elif direction < 0:
 			$Sprite2D.flip_h = true
 	velocity.x = direction * SPEED * 0.5  # slower sideways movement on ladder
-
 	# Jump off the ladder
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up"):
 		climbing = false
 		velocity.y = -JUMP_VELOCITY
+	if velocity != Vector2.ZERO:
+		sprite.play("walk")
+	elif sprite.animation != "idle":
+		sprite.play("idle")
 
 func walk(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")) and is_on_floor():
-		velocity.y = -JUMP_VELOCITY
 
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction > 0:
@@ -93,5 +93,14 @@ func walk(delta: float) -> void:
 			$Sprite2D.flip_h = true
 	if direction:
 		velocity.x = direction * SPEED
+		if is_on_floor():
+			sprite.play("walk")
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		if is_on_floor() and velocity == Vector2.ZERO and sprite.animation != "idle":
+			sprite.play("idle")
+	
+	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")) and is_on_floor():
+		velocity.y = -JUMP_VELOCITY
+		sprite.play("jump")
+	
