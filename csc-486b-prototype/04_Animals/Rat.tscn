@@ -9,6 +9,42 @@ _data = {
 }
 point_count = 3
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6vqv"]
+atlas = ExtResource("2_mn2p8")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mn2p8"]
+atlas = ExtResource("2_mn2p8")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jaxv"]
+atlas = ExtResource("2_mn2p8")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_raren"]
+atlas = ExtResource("2_mn2p8")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_65sm4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6vqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mn2p8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jaxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_raren")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_65sm4"]
 radius = 4.8663783
 
@@ -28,9 +64,10 @@ rotation = -0.0016722393
 
 [node name="Body" type="Area2D" parent="." unique_id=1162475639]
 
-[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=1779768081]
-texture = ExtResource("2_mn2p8")
-hframes = 4
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Body" unique_id=555783141]
+sprite_frames = SubResource("SpriteFrames_65sm4")
+animation = &"walk"
+frame_progress = 0.6162526
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1143427331]
 scale = Vector2(6.4, 6.4)

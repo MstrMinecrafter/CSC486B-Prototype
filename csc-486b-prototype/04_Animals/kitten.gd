@@ -2,9 +2,11 @@ extends Path2D
 
 @export var speed: float
 @onready var pathfollow2d: PathFollow2D = $PathFollow2d
+@onready var sprite: AnimatedSprite2D = $PathFollow2d/Sprite2D
+@onready var prev_pos: Vector2 = pathfollow2d.position
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	sprite.play("walk")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -15,3 +17,10 @@ func _process(delta: float) -> void:
 		queue_free()
 	else:
 		pathfollow2d.progress_ratio = new_prog_ratio
+	
+	var direction = pathfollow2d.position - prev_pos
+	if direction.x > 0:
+			sprite.flip_h = true
+	elif direction.x < 0:
+			sprite.flip_h = false
+	prev_pos = pathfollow2d.position

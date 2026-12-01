@@ -1,13 +1,20 @@
 [gd_scene format=3 uid="uid://dngyig0abd1sr"]
 
 [ext_resource type="Script" uid="uid://denccape5ywg2" path="res://04_Animals/enemy.gd" id="1_le3yn"]
-[ext_resource type="Texture2D" uid="uid://y6lwy475stlk" path="res://00_Assets/level_three_sprites/enemies/rat spritesheet.png" id="2_le3yn"]
 
 [sub_resource type="Curve2D" id="Curve2D_ph0r0"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -123, 167, 0, 0, 0, 0, 101, 239, 0, 0, 0, 0, 438, 128, 0, 0, 0, 0, 140, 42)
 }
 point_count = 4
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tg50i"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_65sm4"]
 
@@ -28,8 +35,9 @@ rotation = 0.3109983
 
 [node name="Body" type="Area2D" parent="." unique_id=1162475639]
 
-[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=1779768081]
-texture = ExtResource("2_le3yn")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Body" unique_id=518184735]
+sprite_frames = SubResource("SpriteFrames_tg50i")
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1143427331]
 scale = Vector2(6.4, 6.4)

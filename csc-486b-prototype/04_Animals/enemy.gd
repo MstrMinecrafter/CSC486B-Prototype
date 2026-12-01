@@ -7,15 +7,17 @@ class_name Enemy
 @onready var patrol_follow: PathFollow2D = $Patrol/PatrolFollow
 @onready var detection_area: Area2D = $DetectionArea
 @onready var body: Area2D = $Body
+@onready var sprite: AnimatedSprite2D = $Body/Sprite2D
 
 @export var enemyType: String
 
 var target: Player = null
 var on_path: bool = true
 var PLAYERISGREEN = false
+@onready var prev_pos: Vector2 = patrol_follow.position
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	sprite.play("walk")
 
 func detect_player():
 	var player = get_tree().get_first_node_in_group("player") as Player
@@ -54,4 +56,11 @@ func _process(delta: float) -> void:
 			body.position += diff.normalized() * speed * delta
 			if diff.length() < 0.1:
 				on_path = true
-		
+	
+	var direction = patrol_follow.position - prev_pos
+	if direction.x > 0:
+			sprite.flip_h = true
+	elif direction.x < 0:
+			sprite.flip_h = false
+	
+	prev_pos = patrol_follow.position
