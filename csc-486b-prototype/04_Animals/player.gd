@@ -51,20 +51,22 @@ func detect_overlaps():
 		climbing = false
 
 func move(delta: float) -> void:
-	var vertical = Input.get_axis("ui_up", "ui_down")
 
 	# Start climbing when pressing up/down while on a ladder
 	if on_ladder:
 		climbing = true
 
 	if climbing:
-		climb(vertical)
+		climb()
 	else:
 		walk(delta)
 
 	move_and_slide()
 
-func climb(vertical: float) -> void:
+func climb() -> void:
+	var vertical = Input.get_axis("ui_up","ui_down")
+	if Input.is_action_pressed("ui_accept"):
+		vertical = -1
 	velocity.y = vertical * CLIMB_SPEED
 
 	var direction = Input.get_axis("ui_left", "ui_right")
