@@ -13,4 +13,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	static_body.position.y = lerp(bottom_height,top_height,(animated_sprite.frame + animated_sprite.frame_progress) / 2.0)
+	static_body.position.y = lerp(bottom_height,top_height,(animated_sprite.frame + animated_sprite.frame_progress) / 3.0)
+	if name == "Croc3":
+		print((animated_sprite.frame + animated_sprite.frame_progress) / 3.0)

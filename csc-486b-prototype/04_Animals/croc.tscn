@@ -38,7 +38,6 @@ size = Vector2(59, 10)
 [node name="Croc" type="Node2D" unique_id=1761755127]
 script = ExtResource("1_0kw8d")
 top_height = -36.0
-animation_speed = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=144146272]
 sprite_frames = SubResource("SpriteFrames_65sm4")
