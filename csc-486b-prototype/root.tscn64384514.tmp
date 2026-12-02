@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b6lownckhmt86"]
+
+[ext_resource type="Script" uid="uid://c1mtuyic5xntc" path="res://root.gd" id="1_pq8q7"]
+[ext_resource type="PackedScene" uid="uid://c4oqq3hlqoa12" path="res://02_Levels/sewer.tscn" id="2_28aoi"]
+[ext_resource type="PackedScene" uid="uid://cfa62kkiox2gm" path="res://02_Levels/Apartment.tscn" id="2_vvh5c"]
+
+[node name="Root" type="Node2D" unique_id=610993620]
+script = ExtResource("1_pq8q7")
+bg_parallax = 2.0
+levels = Array[PackedScene]([ExtResource("2_28aoi"), ExtResource("2_vvh5c")])
+tint_speed = 0.5
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=43225071]
+zoom = Vector2(1.5, 1.5)
+
+[node name="Tint" type="ColorRect" parent="Camera2D" unique_id=1568180900]
+z_index = 999
+z_as_relative = false
+offset_left = -540.0
+offset_top = -303.0
+offset_right = 539.0
+offset_bottom = 305.0
+color = Color(0, 0, 0, 0)

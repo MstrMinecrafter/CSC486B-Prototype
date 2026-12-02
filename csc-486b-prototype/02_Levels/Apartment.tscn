@@ -12,7 +12,7 @@
 [ext_resource type="Shader" uid="uid://b3iqdd5v45gky" path="res://01_Source/crt.gdshader" id="10_l5ex3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65sm4"]
-size = Vector2(29, 30)
+size = Vector2(144.5, 172)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1vivr"]
 shader = ExtResource("10_l5ex3")
@@ -30,36 +30,51 @@ texture = ExtResource("2_jieqn")
 
 [node name="Midground" type="Node" parent="." unique_id=1962280685]
 
-[node name="Wall" parent="Midground" unique_id=828491979 instance=ExtResource("3_iekis")]
-position = Vector2(-319, 127)
-scale = Vector2(5.7857203, 5.1468544)
+[node name="TV Wall" parent="Midground" unique_id=1127716495 instance=ExtResource("3_iekis")]
+position = Vector2(917, 412)
+scale = Vector2(17.63, 13.515)
+
+[node name="Floor" type="ColorRect" parent="Midground" unique_id=715843251]
+offset_top = 569.0
+offset_right = 1156.0
+offset_bottom = 980.0
+color = Color(0.69411767, 0.58431375, 0.49019608, 1)
+
+[node name="RightWall" type="ColorRect" parent="Midground" unique_id=1975689972]
+offset_left = 1148.0
+offset_top = -282.0
+offset_right = 2064.0
+offset_bottom = 876.0
+color = Color(0.7372549, 0.60784316, 0.53333336, 1)
+
+[node name="LeftWall" type="ColorRect" parent="Midground" unique_id=84002848]
+offset_left = -745.0
+offset_top = -454.0
+offset_right = 171.0
+offset_bottom = 1004.0
+color = Color(0.7372549, 0.60784316, 0.53333336, 1)
+
+[node name="Ceiling" type="ColorRect" parent="Midground" unique_id=629217218]
+offset_left = -3.0
+offset_top = -521.0
+offset_right = 1340.0
+offset_bottom = -2.0
+color = Color(0.3529412, 0.16862746, 0.09803922, 1)
 
 [node name="Foreground" type="Node" parent="." unique_id=1828279886]
 
 [node name="Player" parent="Foreground" unique_id=2083418740 instance=ExtResource("4_x0ipk")]
-position = Vector2(42, 553)
+z_index = 999
+z_as_relative = false
+position = Vector2(113, 474)
 scale = Vector2(3, 3)
-
-[node name="Obstacle" parent="Foreground" unique_id=1817276322 instance=ExtResource("5_jieqn")]
-position = Vector2(-128, -479)
-
-[node name="Obstacle3" parent="Foreground" unique_id=1957534414 instance=ExtResource("5_jieqn")]
-position = Vector2(-299, -279)
-
-[node name="Obstacle2" parent="Foreground" unique_id=921351730 instance=ExtResource("5_jieqn")]
-position = Vector2(-275, 179)
 
 [node name="Exit" type="Area2D" parent="Foreground" unique_id=1794265350]
 position = Vector2(-338, 62)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Foreground/Exit" unique_id=1789815733]
-position = Vector2(382, 491)
+position = Vector2(1184, 90)
 shape = SubResource("RectangleShape2D_65sm4")
-
-[node name="Props" type="Sprite2D" parent="Foreground" unique_id=462270902]
-position = Vector2(959.00006, 710)
-scale = Vector2(2.1394114, 2.634549)
-texture = ExtResource("5_x0ipk")
 
 [node name="Tv" type="Sprite2D" parent="Foreground" unique_id=503983969]
 position = Vector2(-558, 613)
@@ -71,28 +86,89 @@ texture = ExtResource("7_l5ex3")
 
 [node name="Window" type="Sprite2D" parent="Foreground" unique_id=1245839147]
 z_index = -1
-position = Vector2(249.99998, 364.99997)
+position = Vector2(847, 152)
 scale = Vector2(1.44, 1.44)
-texture = ExtResource("8_bxlv5")
-
-[node name="Window" type="Sprite2D" parent="Foreground/Window" unique_id=318995287]
-position = Vector2(150, 2)
-texture = ExtResource("8_bxlv5")
-
-[node name="Window2" type="Sprite2D" parent="Foreground/Window" unique_id=457726225]
-position = Vector2(293, 4)
-texture = ExtResource("8_bxlv5")
-
-[node name="Window3" type="Sprite2D" parent="Foreground/Window" unique_id=1103744521]
-position = Vector2(441.6667, 5.55557)
 texture = ExtResource("8_bxlv5")
 
 [node name="Props2" type="Sprite2D" parent="Foreground" unique_id=1978908393]
 position = Vector2(-80, 687)
 texture = ExtResource("5_x0ipk")
 
+[node name="Props" type="Sprite2D" parent="Foreground" unique_id=462270902]
+position = Vector2(959.00006, 710)
+scale = Vector2(2.1394114, 2.634549)
+texture = ExtResource("5_x0ipk")
+
+[node name="Wallslop" type="Node" parent="Foreground" unique_id=1256168481]
+
+[node name="Obstacle" parent="Foreground/Wallslop" unique_id=555898543 instance=ExtResource("5_jieqn")]
+position = Vector2(777.00006, 581)
+scale = Vector2(3.665, 1)
+
+[node name="Obstacle2" parent="Foreground/Wallslop" unique_id=724563178 instance=ExtResource("5_jieqn")]
+position = Vector2(668, -161)
+scale = Vector2(3.665, 1)
+
+[node name="Obstacle3" parent="Foreground/Wallslop" unique_id=2120379398 instance=ExtResource("5_jieqn")]
+position = Vector2(-14, -77)
+scale = Vector2(1, 5.5)
+
+[node name="Obstacle4" parent="Foreground/Wallslop" unique_id=370098503 instance=ExtResource("5_jieqn")]
+position = Vector2(1332, -112)
+scale = Vector2(1, 5.5)
+
+[node name="Bed" type="Node" parent="Foreground" unique_id=282310864]
+
+[node name="Obstacle" parent="Foreground/Bed" unique_id=690120219 instance=ExtResource("5_jieqn")]
+position = Vector2(184, 476)
+scale = Vector2(0.07, 1)
+
+[node name="Obstacle2" parent="Foreground/Bed" unique_id=1294589091 instance=ExtResource("5_jieqn")]
+position = Vector2(219.99998, 491)
+scale = Vector2(0.16, 1)
+
+[node name="Obstacle3" parent="Foreground/Bed" unique_id=230687764 instance=ExtResource("5_jieqn")]
+position = Vector2(308, 528)
+scale = Vector2(0.325, 1)
+
+[node name="Obstacle4" parent="Foreground/Bed" unique_id=1389982609 instance=ExtResource("5_jieqn")]
+position = Vector2(375.00003, 512)
+scale = Vector2(0.06, 1)
+
+[node name="Cat Bed" parent="." unique_id=2043725077 instance=ExtResource("5_jieqn")]
+position = Vector2(463.99997, 549)
+scale = Vector2(0.38, 1)
+
+[node name="Climbing Structure" type="Node" parent="." unique_id=260882435]
+
+[node name="Obstacle" parent="Climbing Structure" unique_id=708484176 instance=ExtResource("5_jieqn")]
+position = Vector2(594.00006, 537)
+scale = Vector2(0.205, 1)
+
+[node name="Obstacle5" parent="Climbing Structure" unique_id=1198950619 instance=ExtResource("5_jieqn")]
+position = Vector2(595, 511)
+scale = Vector2(0.135, 1)
+
+[node name="Obstacle2" parent="Climbing Structure" unique_id=865846928 instance=ExtResource("5_jieqn")]
+position = Vector2(674, 489)
+scale = Vector2(0.185, 1)
+
+[node name="Obstacle3" parent="Climbing Structure" unique_id=73166007 instance=ExtResource("5_jieqn")]
+position = Vector2(624, 420)
+scale = Vector2(0.27, 0.065)
+
+[node name="Obstacle4" parent="Climbing Structure" unique_id=906200896 instance=ExtResource("5_jieqn")]
+position = Vector2(695, 341)
+scale = Vector2(0.245, 0.055)
+
+[node name="TV Stand" type="Node" parent="." unique_id=1204882785]
+
+[node name="Obstacle" parent="TV Stand" unique_id=1852943390 instance=ExtResource("5_jieqn")]
+position = Vector2(915, 500)
+scale = Vector2(0.6, 1)
+
 [node name="Entrance" type="Marker2D" parent="." unique_id=2121061980]
-position = Vector2(4, 587)
+position = Vector2(467, 499)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=840337537]
 z_index = 7

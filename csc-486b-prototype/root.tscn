@@ -7,7 +7,7 @@
 [node name="Root" type="Node2D" unique_id=610993620]
 script = ExtResource("1_pq8q7")
 bg_parallax = 2.0
-levels = Array[PackedScene]([ExtResource("2_28aoi"), ExtResource("2_vvh5c")])
+levels = Array[PackedScene]([ExtResource("2_vvh5c"), ExtResource("2_28aoi")])
 tint_speed = 0.5
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=43225071]
