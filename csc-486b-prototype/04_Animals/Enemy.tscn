@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dngyig0abd1sr"]
 
 [ext_resource type="Script" uid="uid://denccape5ywg2" path="res://04_Animals/enemy.gd" id="1_le3yn"]
+[ext_resource type="AudioStream" uid="uid://bjsp1aedu4kyp" path="res://00_Assets/sound_effects/notice.mp3" id="2_le3yn"]
 
 [sub_resource type="Curve2D" id="Curve2D_ph0r0"]
 _data = {
@@ -49,3 +50,6 @@ position = Vector2(-56, 9)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=381943273]
 position = Vector2(207, 111)
 shape = SubResource("RectangleShape2D_le3yn")
+
+[node name="NoticePlayer" type="AudioStreamPlayer" parent="." unique_id=1569938345]
+stream = ExtResource("2_le3yn")

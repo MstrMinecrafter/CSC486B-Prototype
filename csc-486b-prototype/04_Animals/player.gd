@@ -7,6 +7,9 @@ class_name Player
 
 @onready var wall_blend_area = $WallBlendArea
 @onready var sprite = $Sprite2D
+@onready var jump_player = $JumpPlayer
+@onready var die_player = $DiePlayer
+@onready var blend_player = $BlendPlayer
 
 var colour = Color.BLACK
 var blending_in = false
@@ -32,6 +35,7 @@ func update(delta: float):
 func die():
 	freeze = true
 	sprite.play("die")
+	die_player.play()
 	await sprite.animation_finished
 	var root = get_tree().root.get_node("Root") as Root
 	root.change_level(root.level_index)
@@ -47,6 +51,7 @@ func detect_overlaps():
 			on_ladder = true
 		if overlap_parent is Wall and overlap_parent.colcheck == check:
 			blending_in = true
+			blend_player.play()
 		if (overlapping_area.name == "Body" and overlap_parent is Enemy and not blending_in) or overlap_parent is Killbox:
 			die()
 		if overlap_parent is ColourChanger:
@@ -116,4 +121,5 @@ func walk(delta: float) -> void:
 	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")) and is_on_floor():
 		velocity.y = -JUMP_VELOCITY
 		sprite.play("jump")
+		jump_player.play()
 	

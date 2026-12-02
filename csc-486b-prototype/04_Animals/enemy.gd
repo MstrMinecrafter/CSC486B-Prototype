@@ -8,6 +8,7 @@ class_name Enemy
 @onready var detection_area: Area2D = $DetectionArea
 @onready var body: Area2D = $Body
 @onready var sprite: AnimatedSprite2D = $Body/Sprite2D
+@onready var notice_player: AudioStreamPlayer = $NoticePlayer
 
 @export var enemyType: String
 
@@ -28,6 +29,7 @@ func target_player(player):
 	if notice == null:
 		notice = notice_scene.instantiate()
 		add_child(notice)
+		notice_player.play()
 
 func detect_player():
 	var player = get_tree().get_first_node_in_group("player") as Player

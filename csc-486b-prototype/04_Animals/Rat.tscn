@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://denccape5ywg2" path="res://04_Animals/enemy.gd" id="1_g6vqv"]
 [ext_resource type="Texture2D" uid="uid://y6lwy475stlk" path="res://00_Assets/level_three_sprites/enemies/rat spritesheet.png" id="2_mn2p8"]
+[ext_resource type="AudioStream" uid="uid://bjsp1aedu4kyp" path="res://00_Assets/sound_effects/notice.mp3" id="3_mn2p8"]
 
 [sub_resource type="Curve2D" id="Curve2D_ph0r0"]
 _data = {
@@ -80,3 +81,6 @@ position = Vector2(-56, 9)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=381943273]
 position = Vector2(-226.5, -9)
 shape = SubResource("RectangleShape2D_le3yn")
+
+[node name="NoticePlayer" type="AudioStreamPlayer" parent="." unique_id=49746180]
+stream = ExtResource("3_mn2p8")

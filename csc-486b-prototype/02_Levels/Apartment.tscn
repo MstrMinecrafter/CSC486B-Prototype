@@ -40,6 +40,7 @@ texture = ExtResource("2_jieqn")
 [node name="TV Wall" parent="Midground" unique_id=1127716495 instance=ExtResource("3_iekis")]
 position = Vector2(917, 412)
 scale = Vector2(17.63, 13.515)
+colcheck = "black"
 
 [node name="Floor" type="ColorRect" parent="Midground" unique_id=715843251]
 offset_top = 569.0

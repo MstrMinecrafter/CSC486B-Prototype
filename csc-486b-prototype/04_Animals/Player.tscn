@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://j8tr4q2nxhhh" path="res://04_Animals/player.gd" id="1_kpjcp"]
 [ext_resource type="Texture2D" uid="uid://r54mssonkjii" path="res://00_Assets/character_sprites/cat_new_spritesheet.png" id="2_820k3"]
 [ext_resource type="Shader" uid="uid://coii5ndscpyys" path="res://01_Source/catshader.gdshader" id="2_hpibx"]
+[ext_resource type="AudioStream" uid="uid://bqdrv78m6h7wd" path="res://00_Assets/sound_effects/jump.mp3" id="2_o24aj"]
+[ext_resource type="AudioStream" uid="uid://rij4wkt5q8t" path="res://00_Assets/sound_effects/die.mp3" id="3_oy148"]
+[ext_resource type="AudioStream" uid="uid://brjkykw3l0wwy" path="res://00_Assets/sound_effects/blend_in.mp3" id="4_kidkw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kne1u"]
 size = Vector2(18, 13)
@@ -180,6 +183,17 @@ animations = [{
 script = ExtResource("1_kpjcp")
 SPEED = 300.0
 JUMP_VELOCITY = 400.0
+
+[node name="JumpPlayer" type="AudioStreamPlayer" parent="." unique_id=1085227538]
+stream = ExtResource("2_o24aj")
+volume_db = -7.04
+pitch_scale = 1.73
+
+[node name="DiePlayer" type="AudioStreamPlayer" parent="." unique_id=460214361]
+stream = ExtResource("3_oy148")
+
+[node name="BlendPlayer" type="AudioStreamPlayer" parent="." unique_id=1671538427]
+stream = ExtResource("4_kidkw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=267616744]
 position = Vector2(1, 3.5)
