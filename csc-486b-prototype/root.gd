@@ -37,7 +37,8 @@ func inc_level():
 	change_level(level_index + 1)
 
 func change_level(level_index: int):
-	tint.color.a = 0.01
+	if tint.color.a == 0:
+		tint.color.a = 0.01
 	await tint_complete
 	self.level_index = level_index
 	remove_child(cur_level)

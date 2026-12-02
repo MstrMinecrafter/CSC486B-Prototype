@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 	
 	var direction = pathfollow2d.position - prev_pos
 	if direction.x > 0:
-			sprite.flip_h = true
-	elif direction.x < 0:
 			sprite.flip_h = false
+	elif direction.x < 0:
+			sprite.flip_h = true
 	prev_pos = pathfollow2d.position

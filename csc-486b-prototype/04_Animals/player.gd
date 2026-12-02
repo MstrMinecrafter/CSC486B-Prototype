@@ -14,7 +14,7 @@ var on_ladder = false
 var climbing = false
 @export var check = "black"
 
-var dead = false
+var freeze = false
 
 func _ready() -> void:
 	add_to_group("player")
@@ -24,13 +24,13 @@ func apply_colour() -> void:
 	sprite.material.set_shader_parameter("add_colour", colour)
 
 func update(delta: float):
-	if dead:
+	if freeze:
 		return
 	detect_overlaps()
 	move(delta)
 
 func die():
-	dead = true
+	freeze = true
 	sprite.play("die")
 	await sprite.animation_finished
 	var root = get_tree().root.get_node("Root") as Root

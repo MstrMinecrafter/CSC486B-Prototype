@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bc7uvf36u4nac" path="res://02_Levels/level.gd" id="1_1217n"]
 [ext_resource type="Texture2D" uid="uid://d25yuqss52kvp" path="res://00_Assets/shrimp crawfish lobster whatever.jpg" id="2_jieqn"]
 [ext_resource type="PackedScene" uid="uid://iw0usquwya8u" path="res://03_Environment/wall.tscn" id="3_iekis"]
+[ext_resource type="PackedScene" uid="uid://drbv26fbcjkxy" path="res://04_Animals/kitten.tscn" id="4_bxlv5"]
 [ext_resource type="PackedScene" uid="uid://rrgylns62haf" path="res://04_Animals/Player.tscn" id="4_x0ipk"]
 [ext_resource type="PackedScene" uid="uid://d18ljrvjjr1gc" path="res://03_Environment/obstacle.tscn" id="5_jieqn"]
 [ext_resource type="Texture2D" uid="uid://c8r15q2aarfgu" path="res://00_Assets/level_one_sprites/props.png" id="5_x0ipk"]
@@ -10,6 +11,12 @@
 [ext_resource type="Texture2D" uid="uid://dvhi0ri8s6lbs" path="res://00_Assets/level_one_sprites/water_bowl.png" id="7_l5ex3"]
 [ext_resource type="Texture2D" uid="uid://cw686bs05w5yh" path="res://00_Assets/level_one_sprites/window.png" id="8_bxlv5"]
 [ext_resource type="Shader" uid="uid://b3iqdd5v45gky" path="res://01_Source/crt.gdshader" id="10_l5ex3"]
+
+[sub_resource type="Curve2D" id="Curve2D_l5ex3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 169.05664, -31.396118, 0, 0, 0, 0, 243.92456, -130.41504, 0, 0, 0, 0, 323.62268, -130.41504, 0, 0, 0, 0, 412.9812, -128, 0, 0, 0, 0, 437.13208, -171.47168, 0, 0, 0, 0, 478.18872, -200.45276, 0, 0, 0, 0, 524.07544, -195.62256, 0, 0, 0, 0, 611.0189, -195.62256, 0, 0, 0, 0, 601.3585, -284.98108, 0, 0, 0, 0, 562.71704, -335.69806, 0, 0, 0, 0, 499.92456, -333.28296, 0, 0, 0, 0, 342.94336, -330.86786, 0, 0, 0, 0, 386.41516, -473.35846, 0, 0, 0, 0, 458.86792, -538.566, 0, 0, 0, 0, 678.6415, -528.90564, 0, 0, 0, 0, 702.7925, -683.4717, 0, 0, 0, 0, 755.92456, -765.58484, 0, 0, 0, 0, 823.54724, -794.566, 0, 0, 0, 0, 985.3584, -799.3962)
+}
+point_count = 19
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65sm4"]
 size = Vector2(144.5, 172)
@@ -62,6 +69,11 @@ offset_bottom = -2.0
 color = Color(0.3529412, 0.16862746, 0.09803922, 1)
 
 [node name="Foreground" type="Node" parent="." unique_id=1828279886]
+
+[node name="Kitten" parent="Foreground" unique_id=243337083 instance=ExtResource("4_bxlv5")]
+position = Vector2(446, 546)
+curve = SubResource("Curve2D_l5ex3")
+speed = 1000.0
 
 [node name="Player" parent="Foreground" unique_id=2083418740 instance=ExtResource("4_x0ipk")]
 z_index = 999

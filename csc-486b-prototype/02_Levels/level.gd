@@ -23,6 +23,8 @@ func update(delta):
 func check_for_exit():
 	var overlapping_areas = exit.get_overlapping_areas()
 	for overlapping_area in overlapping_areas:
-		if overlapping_area.get_parent() is Player:
+		var possible_player = overlapping_area.get_parent()
+		if possible_player is Player:
+			possible_player.freeze = true
 			root.inc_level()
 			break
