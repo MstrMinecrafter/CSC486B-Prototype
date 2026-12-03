@@ -5,6 +5,10 @@ var snowshift: float = 0.0
 @export var speed: float
 @export var direction: Vector2
 
+@export var player: Player
+var time_since_start = 0.0
+var white_time = 8.0
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,6 +20,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	time_since_start += delta
+	player.sprite.material.set_shader_parameter("add_colour", Color.from_rgba8(219,246,250,255) * min(1,time_since_start/white_time))
+	
 	snowshift += delta * speed
 	for i in range(0,10000):
 		var x = floor(i/100.0)

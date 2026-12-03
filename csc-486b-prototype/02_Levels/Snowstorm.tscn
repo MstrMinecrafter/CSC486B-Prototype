@@ -8,8 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://d18ljrvjjr1gc" path="res://03_Environment/obstacle.tscn" id="6_dg15s"]
 [ext_resource type="PackedScene" uid="uid://drbv26fbcjkxy" path="res://04_Animals/kitten.tscn" id="7_6dgq0"]
 [ext_resource type="Script" uid="uid://c7fuve7m4ivfa" path="res://02_Levels/snow_effects.gd" id="9_011mc"]
+[ext_resource type="Texture2D" uid="uid://cfw1erqt6cwov" path="res://00_Assets/character_sprites/dying_eyes_spritesheet.png" id="9_atav5"]
 [ext_resource type="Texture2D" uid="uid://ciswkg34cqa6y" path="res://00_Assets/final_level_sprites/foreground fence.png" id="9_njn5n"]
 [ext_resource type="PackedScene" uid="uid://fhar5fqrerqd" path="res://03_Environment/snow_overlay.tscn" id="10_011mc"]
+[ext_resource type="Script" uid="uid://bkgt4e1bei2cy" path="res://02_Levels/dying_kitten.gd" id="10_wykug"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65sm4"]
 size = Vector2(33.865005, 30)
@@ -19,6 +21,63 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -6385.51, 736.6038, 0, 0, 0, 0, -1811.3208, 736.6038)
 }
 point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dksqq"]
+atlas = ExtResource("9_atav5")
+region = Rect2(0, 9, 8, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dgq0"]
+atlas = ExtResource("9_atav5")
+region = Rect2(0, 6, 8, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg15s"]
+atlas = ExtResource("9_atav5")
+region = Rect2(0, 3, 8, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wykug"]
+atlas = ExtResource("9_atav5")
+region = Rect2(0, 0, 8, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0h5r"]
+atlas = ExtResource("9_atav5")
+region = Rect2(0, 3, 8, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2iud"]
+atlas = ExtResource("9_atav5")
+region = Rect2(0, 6, 8, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsq17"]
+atlas = ExtResource("9_atav5")
+region = Rect2(0, 9, 8, 3)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_65sm4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dksqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dgq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dg15s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wykug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0h5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2iud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsq17")
+}],
+"loop": 0,
+"name": &"dying",
+"speed": 5.0
+}]
 
 [sub_resource type="Gradient" id="Gradient_011mc"]
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
@@ -83,7 +142,7 @@ offset_left = -173.17468
 offset_top = -11.420013
 offset_right = 185.31085
 offset_bottom = 365.57996
-color = Color(0.4585646, 0.5370168, 0.58456355, 1)
+color = Color(0.47794956, 0.539701, 0.5488494, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Exit" type="Area2D" parent="Foreground" unique_id=1794265350]
@@ -128,14 +187,24 @@ scale = Vector2(1, 12.24)
 position = Vector2(-85, -218)
 scale = Vector2(1, 12.24)
 
+[node name="DyingKitten" type="AnimatedSprite2D" parent="Foreground" unique_id=1505834684 node_paths=PackedStringArray("player")]
+position = Vector2(2198.25, 777.28125)
+scale = Vector2(2.8541954, 2.8541954)
+sprite_frames = SubResource("SpriteFrames_65sm4")
+animation = &"dying"
+script = ExtResource("10_wykug")
+player = NodePath("../Player")
+die_speed = 0.15
+
 [node name="Entrance" type="Marker2D" parent="." unique_id=2121061980]
 position = Vector2(198, 770)
 
-[node name="SnowEffects" type="Node" parent="." unique_id=723047954]
+[node name="SnowEffects" type="Node" parent="." unique_id=723047954 node_paths=PackedStringArray("player")]
 script = ExtResource("9_011mc")
 snow_overlay_scene = ExtResource("10_011mc")
 speed = 100.0
 direction = Vector2(-1, 1)
+player = NodePath("../Foreground/Player")
 
 [node name="Border" type="Sprite2D" parent="." unique_id=930064671]
 z_index = 4096

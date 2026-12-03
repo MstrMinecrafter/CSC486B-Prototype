@@ -1,0 +1,33 @@
+extends AnimatedSprite2D
+@export var player: Player
+var started = false
+@export var die_speed: float
+var blink_count = 0
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+func restart_dying_anim():
+	play("dying")
+	await animation_finished
+	if speed_scale < 0.15:
+		started = false
+		speed_scale = 0.3
+	blink_count += 1
+	if blink_count < 5:
+		restart_dying_anim()
+	else:
+		stop()
+		print("done")
+		queue_free()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if (player.position - position).length() < 700 and not started:
+		started = true
+		restart_dying_anim()
+	if started and speed_scale > 0.15:
+		speed_scale -= delta * die_speed
+		
+	
