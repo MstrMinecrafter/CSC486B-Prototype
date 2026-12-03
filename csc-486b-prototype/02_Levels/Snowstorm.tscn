@@ -20,6 +20,13 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="Gradient" id="Gradient_011mc"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_65sm4"]
+gradient = SubResource("Gradient_011mc")
+fill_from = Vector2(0.9136364, 0)
+
 [node name="Level" type="Node2D" unique_id=1407382396]
 script = ExtResource("1_hajlt")
 
@@ -113,6 +120,14 @@ position = Vector2(-2310, 295.43756)
 scale = Vector2(2.565, 2.565)
 SPEED = 200.0
 
+[node name="Obstacle2" parent="Foreground" unique_id=2016728792 instance=ExtResource("6_dg15s")]
+position = Vector2(2366, 64)
+scale = Vector2(1, 12.24)
+
+[node name="Obstacle3" parent="Foreground" unique_id=1368791127 instance=ExtResource("6_dg15s")]
+position = Vector2(-85, -218)
+scale = Vector2(1, 12.24)
+
 [node name="Entrance" type="Marker2D" parent="." unique_id=2121061980]
 position = Vector2(198, 770)
 
@@ -122,10 +137,14 @@ snow_overlay_scene = ExtResource("10_011mc")
 speed = 100.0
 direction = Vector2(-1, 1)
 
-[node name="Obstacle" parent="." unique_id=2016728792 instance=ExtResource("6_dg15s")]
-position = Vector2(2510, 107.99999)
-scale = Vector2(1, 12.24)
+[node name="Border" type="Sprite2D" parent="." unique_id=930064671]
+z_index = 4096
+position = Vector2(-187.49998, 372.49997)
+scale = Vector2(10.390626, 25.140625)
+texture = SubResource("GradientTexture2D_65sm4")
 
-[node name="Obstacle2" parent="." unique_id=1368791127 instance=ExtResource("6_dg15s")]
-position = Vector2(-85, -218)
-scale = Vector2(1, 12.24)
+[node name="Border2" type="Sprite2D" parent="." unique_id=1382273784]
+z_index = 4096
+position = Vector2(2625, 299)
+scale = Vector2(-10.391, 25.141)
+texture = SubResource("GradientTexture2D_65sm4")

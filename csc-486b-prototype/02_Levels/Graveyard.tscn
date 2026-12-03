@@ -73,6 +73,13 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="Gradient" id="Gradient_15ipa"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t2ffc"]
+gradient = SubResource("Gradient_15ipa")
+fill_from = Vector2(0.9136364, 0)
+
 [node name="Level" type="Node2D" unique_id=1407382396]
 script = ExtResource("1_gagp1")
 
@@ -184,6 +191,10 @@ target = NodePath("../PatrolWolf2")
 position = Vector2(-92.00001, 135.00002)
 scale = Vector2(0.66, 0.66)
 
+[node name="Obstacle" parent="Foreground" unique_id=1319491616 instance=ExtResource("6_met6p")]
+position = Vector2(-1360, -388)
+scale = Vector2(1, 8.895)
+
 [node name="Entrance" type="Marker2D" parent="." unique_id=2121061980]
 position = Vector2(-644, 121)
 
@@ -211,3 +222,15 @@ colcheck = "brown"
 position = Vector2(540, 245)
 colour = Color(0.56078434, 0.43529412, 0.3372549, 1)
 colcheck = "brown"
+
+[node name="Border" type="Sprite2D" parent="." unique_id=807439401]
+z_index = 4096
+position = Vector2(-1465.9999, -33)
+scale = Vector2(10.390626, 25.140625)
+texture = SubResource("GradientTexture2D_t2ffc")
+
+[node name="Border2" type="Sprite2D" parent="." unique_id=1264417483]
+z_index = 4096
+position = Vector2(1867.0001, -49.999996)
+scale = Vector2(-10.391, 25.141)
+texture = SubResource("GradientTexture2D_t2ffc")
