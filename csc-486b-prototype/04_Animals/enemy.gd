@@ -68,9 +68,11 @@ func _process(delta: float) -> void:
 				body.position.x += step.x
 		else:
 			var diff = patrol_follow.global_position - body.global_position
-			body.position += diff.normalized() * speed * delta
-			if diff.length() < 0.1:
+			if diff.length() < speed * delta:
 				on_path = true
+			else:
+				body.position += diff.normalized() * speed * delta
+				
 	
 	if notice != null:
 		notice.position = body.position - Vector2(0,30) #small offset to make it hover above enemy head
