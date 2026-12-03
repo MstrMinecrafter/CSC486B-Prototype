@@ -129,7 +129,7 @@ texture = ExtResource("8_o6ytw")
 [node name="Wall" parent="Foreground/Tree2" unique_id=1127716495 instance=ExtResource("8_t2ffc")]
 position = Vector2(16.999992, 157.99998)
 scale = Vector2(9.75, 59.085)
-colour = Color(0.32372728, 0.14524817, 7.219613e-08, 1)
+colour = Color(0.56078434, 0.43529412, 0.3372549, 1)
 colcheck = "brown"
 
 [node name="Tree3" type="Sprite2D" parent="Foreground" unique_id=1904032887]
@@ -140,7 +140,7 @@ texture = ExtResource("8_o6ytw")
 [node name="Wall" parent="Foreground/Tree3" unique_id=1453934084 instance=ExtResource("8_t2ffc")]
 position = Vector2(16.999992, 157.99998)
 scale = Vector2(9.75, 59.085)
-colour = Color(0.32372728, 0.14524817, 7.219613e-08, 1)
+colour = Color(0.56078434, 0.43529412, 0.3372549, 1)
 colcheck = "brown"
 
 [node name="Tree4" type="Sprite2D" parent="Foreground" unique_id=187744588]
@@ -151,7 +151,7 @@ texture = ExtResource("8_o6ytw")
 [node name="Wall" parent="Foreground/Tree4" unique_id=451952349 instance=ExtResource("8_t2ffc")]
 position = Vector2(16.999992, 157.99998)
 scale = Vector2(9.75, 59.085)
-colour = Color(0.32372728, 0.14524817, 7.219613e-08, 1)
+colour = Color(0.56078434, 0.43529412, 0.3372549, 1)
 colcheck = "brown"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Foreground" unique_id=185118138]
@@ -199,15 +199,15 @@ colcheck = "red"
 
 [node name="ColourChanger2" parent="." unique_id=983402874 instance=ExtResource("17_jh7tw")]
 position = Vector2(112, 247)
-colour = Color(0.3254902, 0.14509805, 0, 1)
+colour = Color(0.56078434, 0.43529412, 0.3372549, 1)
 colcheck = "brown"
 
 [node name="ColourChanger3" parent="." unique_id=1340024222 instance=ExtResource("17_jh7tw")]
 position = Vector2(303, 245)
-colour = Color(0.3254902, 0.14509805, 0, 1)
+colour = Color(0.56078434, 0.43529412, 0.3372549, 1)
 colcheck = "brown"
 
 [node name="ColourChanger4" parent="." unique_id=1928805297 instance=ExtResource("17_jh7tw")]
 position = Vector2(540, 245)
-colour = Color(0.3254902, 0.14509805, 0, 1)
+colour = Color(0.56078434, 0.43529412, 0.3372549, 1)
 colcheck = "brown"
