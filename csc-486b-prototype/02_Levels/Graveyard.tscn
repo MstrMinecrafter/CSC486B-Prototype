@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bc7uvf36u4nac" path="res://02_Levels/level.gd" id="1_gagp1"]
 [ext_resource type="Texture2D" uid="uid://d4h1pa8wv1lel" path="res://icon.svg" id="2_dipvv"]
+[ext_resource type="Texture2D" uid="uid://beaa2q11pu4cp" path="res://00_Assets/level_four_sprites/blood_cauldron.png" id="3_6x5pt"]
+[ext_resource type="PackedScene" uid="uid://bl5yngan6h6ud" path="res://04_Animals/PatrolWolf.tscn" id="3_met6p"]
 [ext_resource type="Texture2D" uid="uid://mfa6yacx6n51" path="res://00_Assets/level_four_sprites/Cemetary_tilesheet.png" id="3_ncxe3"]
 [ext_resource type="Texture2D" uid="uid://4kprblilg2em" path="res://00_Assets/level_four_sprites/grave1.png" id="4_ci35k"]
 [ext_resource type="Texture2D" uid="uid://h34mkp83fv4u" path="res://00_Assets/level_four_sprites/grave2.png" id="5_ab8w8"]
@@ -12,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://drbv26fbcjkxy" path="res://04_Animals/kitten.tscn" id="7_o6ytw"]
 [ext_resource type="Texture2D" uid="uid://cxfx4gfba1it0" path="res://00_Assets/level_four_sprites/tree.png" id="8_o6ytw"]
 [ext_resource type="PackedScene" uid="uid://b2pxjqr41ni8" path="res://03_Environment/ladder.tscn" id="12_w2i2x"]
+[ext_resource type="PackedScene" uid="uid://bd72dmt6h6pk7" path="res://03_Environment/skull.tscn" id="13_o6ytw"]
+[ext_resource type="PackedScene" uid="uid://dvuiwm8s35gv5" path="res://04_Animals/RitualWolf.tscn" id="14_1pv72"]
+[ext_resource type="PackedScene" uid="uid://crdkquu7ql5gk" path="res://03_Environment/colour_changer.tscn" id="17_jh7tw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2hctx"]
 texture = ExtResource("3_ncxe3")
@@ -63,9 +68,9 @@ size = Vector2(29, 326)
 
 [sub_resource type="Curve2D" id="Curve2D_c5kom"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 352.6038, 135.24527, 0, 0, 0, 0, -202.86792, 152.15094, 0, 0, 0, 0, 57.96225, -91.773605)
+"points": PackedVector2Array(0, 0, 0, 0, -2120.453, 108.67923, 0, 0, 0, 0, 1171.3207, 113.50943)
 }
-point_count = 3
+point_count = 2
 
 [node name="Level" type="Node2D" unique_id=1407382396]
 script = ExtResource("1_gagp1")
@@ -79,7 +84,19 @@ texture = ExtResource("2_dipvv")
 
 [node name="Midground" type="Node" parent="." unique_id=1962280685]
 
+[node name="Sprite2D" type="Sprite2D" parent="Midground" unique_id=585673487]
+z_index = 1
+position = Vector2(-35, 165.485)
+scale = Vector2(0.335, 0.335)
+texture = ExtResource("3_6x5pt")
+
 [node name="Foreground" type="Node" parent="." unique_id=1828279886]
+
+[node name="PatrolWolf" parent="Foreground" unique_id=855378465 instance=ExtResource("3_met6p")]
+z_index = 1
+position = Vector2(425.67, 136.705)
+scale = Vector2(0.565, 0.565)
+flying = false
 
 [node name="LadderTree" type="Sprite2D" parent="Foreground" unique_id=291323679]
 z_index = 1
@@ -109,10 +126,21 @@ shape = SubResource("RectangleShape2D_65sm4")
 [node name="Player" parent="Foreground" unique_id=2083418740 instance=ExtResource("5_w2i2x")]
 z_index = 2
 position = Vector2(135, 60)
+scale = Vector2(2.305, 2.305)
 
 [node name="Kitten" parent="Foreground" unique_id=243337083 instance=ExtResource("7_o6ytw")]
 position = Vector2(209, 120)
 curve = SubResource("Curve2D_c5kom")
+speed = 700.0
+
+[node name="Skull" parent="Foreground" unique_id=2146084061 node_paths=PackedStringArray("target") instance=ExtResource("13_o6ytw")]
+position = Vector2(-150, -209)
+speed = 800.0
+target = NodePath("../PatrolWolf2")
+
+[node name="PatrolWolf2" parent="Foreground" unique_id=1970639225 instance=ExtResource("14_1pv72")]
+position = Vector2(-92.00001, 135.00002)
+scale = Vector2(0.66, 0.66)
 
 [node name="Entrance" type="Marker2D" parent="." unique_id=2121061980]
 position = Vector2(-644, 121)
@@ -120,3 +148,9 @@ position = Vector2(-644, 121)
 [node name="Ladder" parent="." unique_id=2082998493 instance=ExtResource("12_w2i2x")]
 position = Vector2(-255, 143)
 scale = Vector2(1.5, 34.455)
+
+[node name="ColourChanger" parent="." unique_id=648904756 instance=ExtResource("17_jh7tw")]
+position = Vector2(-38, 169)
+scale = Vector2(0.44, 0.28)
+colour = Color(1, 0, 0, 1)
+colcheck = "red"

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bd72dmt6h6pk7"]
+
+[ext_resource type="Texture2D" uid="uid://dkplhvlbtqr50" path="res://00_Assets/level_four_sprites/skull.png" id="1_e0fdh"]
+[ext_resource type="Script" uid="uid://dsrom0jslanbm" path="res://03_Environment/skull.gd" id="1_ercxh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_65sm4"]
+radius = 18.110771
+
+[sub_resource type="Curve2D" id="Curve2D_ercxh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 41, 0, 0, 0, 0, 0, 63, 17, 0, 0, 0, 0, 72, 51, 0, 0, 0, 0, 72, 318)
+}
+point_count = 5
+
+[node name="Skull" type="Node2D" unique_id=2146084061]
+script = ExtResource("1_ercxh")
+speed = 600.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1449143330]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=470737355]
+shape = SubResource("CircleShape2D_65sm4")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1884226304]
+curve = SubResource("Curve2D_ercxh")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=280182868]
+position = Vector2(1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Path2D/PathFollow2D" unique_id=1204132210]
+texture = ExtResource("1_e0fdh")

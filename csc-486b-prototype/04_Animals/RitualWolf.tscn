@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dvuiwm8s35gv5"]
+
+[ext_resource type="Script" uid="uid://dlxrysy8g6e8i" path="res://04_Animals/ritual_wolf.gd" id="1_j7h85"]
+[ext_resource type="Texture2D" uid="uid://by1433h1505gv" path="res://00_Assets/level_four_sprites/wolf_howl.png" id="2_6w2rk"]
+[ext_resource type="Texture2D" uid="uid://cd6ecbn121oo5" path="res://00_Assets/level_four_sprites/wolf_dead.png" id="2_72qjy"]
+[ext_resource type="Texture2D" uid="uid://dfs6n4fuoxojd" path="res://00_Assets/level_four_sprites/wolf_start.png" id="2_mk1u6"]
+[ext_resource type="Texture2D" uid="uid://bvpgy441a5sfp" path="res://00_Assets/level_four_sprites/wolf_howl2.png" id="3_72qjy"]
+[ext_resource type="Texture2D" uid="uid://8ilqtrgop11v" path="res://00_Assets/level_four_sprites/wolf_mid.png" id="3_j7h85"]
+[ext_resource type="Texture2D" uid="uid://c2dunscsm8fy6" path="res://00_Assets/level_four_sprites/wolf_end.png" id="4_6w2rk"]
+[ext_resource type="AudioStream" uid="uid://bjsp1aedu4kyp" path="res://00_Assets/sound_effects/notice.mp3" id="5_72qjy"]
+[ext_resource type="PackedScene" uid="uid://iw0usquwya8u" path="res://03_Environment/wall.tscn" id="9_72qjy"]
+
+[sub_resource type="Curve2D" id="Curve2D_ph0r0"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 2
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_31dmb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_72qjy")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6w2rk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_72qjy")
+}],
+"loop": 1,
+"name": &"ritual",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mk1u6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j7h85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6w2rk")
+}],
+"loop": 2,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k4ko4"]
+size = Vector2(9.062499, 19.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_le3yn"]
+size = Vector2(17, 21)
+
+[node name="PatrolWolf" type="Node2D" unique_id=855378465]
+script = ExtResource("1_j7h85")
+
+[node name="Patrol" type="Path2D" parent="." unique_id=863664364]
+curve = SubResource("Curve2D_ph0r0")
+
+[node name="PatrolFollow" type="PathFollow2D" parent="Patrol" unique_id=1992075127]
+position = Vector2(0, 1)
+rotation = -1.5707964
+
+[node name="Body" type="Area2D" parent="." unique_id=1162475639]
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Body" unique_id=518184735]
+sprite_frames = SubResource("SpriteFrames_31dmb")
+animation = &"dead"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1143427331]
+position = Vector2(-8.000001, 2.000003)
+scale = Vector2(6.4, 6.4)
+shape = SubResource("RectangleShape2D_k4ko4")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1680971754]
+position = Vector2(-56, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=381943273]
+position = Vector2(52, 80)
+shape = SubResource("RectangleShape2D_le3yn")
+
+[node name="NoticePlayer" type="AudioStreamPlayer" parent="." unique_id=1569938345]
+stream = ExtResource("5_72qjy")
+
+[node name="Wall" parent="." unique_id=1127716495 instance=ExtResource("9_72qjy")]
+position = Vector2(-13.015, 41.75)
+scale = Vector2(11.135, 4.39)
+colcheck = "red"

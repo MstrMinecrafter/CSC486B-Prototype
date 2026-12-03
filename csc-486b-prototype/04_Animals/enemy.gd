@@ -15,7 +15,7 @@ class_name Enemy
 var target: Player = null
 var on_path: bool = true
 var PLAYERISGREEN = false
-@onready var prev_pos: Vector2 = patrol_follow.position
+@onready var prev_pos: Vector2 = body.position
 
 var notice: Notice = null
 var notice_scene: PackedScene = load("res://01_Source/notice.tscn")
@@ -75,10 +75,10 @@ func _process(delta: float) -> void:
 	if notice != null:
 		notice.position = body.position - Vector2(0,30) #small offset to make it hover above enemy head
 	
-	var direction = patrol_follow.position - prev_pos
+	var direction = body.position - prev_pos
 	if direction.x > 0:
 			sprite.flip_h = true
 	elif direction.x < 0:
 			sprite.flip_h = false
 	
-	prev_pos = patrol_follow.position
+	prev_pos = body.position
