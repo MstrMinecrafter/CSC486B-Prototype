@@ -8,7 +8,7 @@
 
 [sub_resource type="Curve2D" id="Curve2D_ph0r0"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -284, 0, 0, 0, 0, 0, 402, 1, 0, 0, 0, 0, -284, 0)
+"points": PackedVector2Array(0, 0, 0, 0, -513, 1, 0, 0, 0, 0, 1038, 0, 0, 0, 0, 0, -514, 0)
 }
 point_count = 3
 
@@ -33,7 +33,7 @@ animations = [{
 size = Vector2(9.062499, 19.375)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_le3yn"]
-size = Vector2(691, 230)
+size = Vector2(1548, 230)
 
 [node name="PatrolWolf" type="Node2D" unique_id=855378465]
 script = ExtResource("1_vbsx1")
@@ -44,15 +44,15 @@ flying = true
 curve = SubResource("Curve2D_ph0r0")
 
 [node name="PatrolFollow" type="PathFollow2D" parent="Patrol" unique_id=1992075127]
-position = Vector2(-284, 0)
-rotation = 0.001457725
+position = Vector2(-513, 1)
+rotation = -0.00064474525
 
 [node name="Body" type="Area2D" parent="." unique_id=1162475639]
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Body" unique_id=518184735]
 sprite_frames = SubResource("SpriteFrames_31dmb")
 animation = &"walk"
-frame_progress = 0.4283776
+frame_progress = 0.8651754
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1143427331]
 position = Vector2(-8.000001, 2.000003)
@@ -63,7 +63,7 @@ shape = SubResource("RectangleShape2D_k4ko4")
 position = Vector2(-56, 9)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=381943273]
-position = Vector2(112.5, -56)
+position = Vector2(321, -56)
 shape = SubResource("RectangleShape2D_le3yn")
 
 [node name="NoticePlayer" type="AudioStreamPlayer" parent="." unique_id=1569938345]
