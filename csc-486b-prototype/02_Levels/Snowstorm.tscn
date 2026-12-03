@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://bnipal4t4d7yv"]
+
+[ext_resource type="Script" uid="uid://bc7uvf36u4nac" path="res://02_Levels/level.gd" id="1_hajlt"]
+[ext_resource type="Texture2D" uid="uid://ldeb4ptja8u1" path="res://00_Assets/final_level_sprites/background.png" id="2_otnge"]
+[ext_resource type="Texture2D" uid="uid://dgod1ergvivav" path="res://00_Assets/final_level_sprites/midground.png" id="3_hajlt"]
+[ext_resource type="Texture2D" uid="uid://cj1ypl4w4ildr" path="res://00_Assets/final_level_sprites/walkable snow.png" id="4_hajlt"]
+[ext_resource type="PackedScene" uid="uid://rrgylns62haf" path="res://04_Animals/Player.tscn" id="5_wykug"]
+[ext_resource type="PackedScene" uid="uid://d18ljrvjjr1gc" path="res://03_Environment/obstacle.tscn" id="6_dg15s"]
+[ext_resource type="PackedScene" uid="uid://drbv26fbcjkxy" path="res://04_Animals/kitten.tscn" id="7_6dgq0"]
+[ext_resource type="Script" uid="uid://c7fuve7m4ivfa" path="res://02_Levels/snow_effects.gd" id="9_011mc"]
+[ext_resource type="Texture2D" uid="uid://ciswkg34cqa6y" path="res://00_Assets/final_level_sprites/foreground fence.png" id="9_njn5n"]
+[ext_resource type="PackedScene" uid="uid://fhar5fqrerqd" path="res://03_Environment/snow_overlay.tscn" id="10_011mc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65sm4"]
+size = Vector2(33.865005, 30)
+
+[sub_resource type="Curve2D" id="Curve2D_c5kom"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -6385.51, 736.6038, 0, 0, 0, 0, -1811.3208, 736.6038)
+}
+point_count = 2
+
+[node name="Level" type="Node2D" unique_id=1407382396]
+script = ExtResource("1_hajlt")
+
+[node name="Background" type="Node" parent="." unique_id=228629515]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=2024734139]
+position = Vector2(2657.5002, 355.56244)
+scale = Vector2(13.210937, 7.7656245)
+texture = ExtResource("2_otnge")
+
+[node name="Midground2" type="Sprite2D" parent="Background" unique_id=1392594660]
+position = Vector2(154, 689.56244)
+texture = ExtResource("3_hajlt")
+
+[node name="Midground3" type="Sprite2D" parent="Background" unique_id=1425072010]
+position = Vector2(554, 689.56244)
+texture = ExtResource("3_hajlt")
+
+[node name="Midground4" type="Sprite2D" parent="Background" unique_id=1987962698]
+position = Vector2(954, 689.56244)
+texture = ExtResource("3_hajlt")
+
+[node name="Midground5" type="Sprite2D" parent="Background" unique_id=1424805943]
+position = Vector2(1354, 689.56244)
+texture = ExtResource("3_hajlt")
+
+[node name="Midground6" type="Sprite2D" parent="Background" unique_id=1300866623]
+position = Vector2(1754, 689.56244)
+texture = ExtResource("3_hajlt")
+
+[node name="Midground7" type="Sprite2D" parent="Background" unique_id=995449484]
+position = Vector2(2154, 689.56244)
+texture = ExtResource("3_hajlt")
+
+[node name="Midground8" type="Sprite2D" parent="Background" unique_id=1829162304]
+position = Vector2(2554, 689.56244)
+texture = ExtResource("3_hajlt")
+
+[node name="Midground" type="Node" parent="." unique_id=1962280685]
+
+[node name="WalkableSnow" type="Sprite2D" parent="Midground" unique_id=1286361837]
+position = Vector2(2028.9998, 595.5624)
+scale = Vector2(1.6625, 1.945)
+texture = ExtResource("4_hajlt")
+
+[node name="Foreground" type="Node" parent="." unique_id=1828279886]
+
+[node name="Obstacle" parent="Foreground" unique_id=1401025359 instance=ExtResource("6_dg15s")]
+position = Vector2(2627.1448, 799.9824)
+scale = Vector2(15.055, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Foreground/Obstacle" unique_id=2059630002]
+offset_left = -173.17468
+offset_top = -11.420013
+offset_right = 185.31085
+offset_bottom = 365.57996
+color = Color(0.4585646, 0.5370168, 0.58456355, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Exit" type="Area2D" parent="Foreground" unique_id=1794265350]
+position = Vector2(2246.27, 498.56244)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Foreground/Exit" unique_id=1789815733]
+position = Vector2(146.79752, 901)
+shape = SubResource("RectangleShape2D_65sm4")
+
+[node name="Kitten" parent="Foreground" unique_id=243337083 instance=ExtResource("7_6dgq0")]
+position = Vector2(2863, 474.56244)
+curve = SubResource("Curve2D_c5kom")
+speed = 800.0
+
+[node name="ForegroundFence" type="Sprite2D" parent="Foreground" unique_id=1916911113]
+position = Vector2(223, 696.56244)
+texture = ExtResource("9_njn5n")
+
+[node name="ForegroundFence2" type="Sprite2D" parent="Foreground" unique_id=1867810011]
+position = Vector2(496, 696.56244)
+texture = ExtResource("9_njn5n")
+
+[node name="ForegroundFence3" type="Sprite2D" parent="Foreground" unique_id=1595351224]
+position = Vector2(770, 696.56244)
+texture = ExtResource("9_njn5n")
+
+[node name="ForegroundFence4" type="Sprite2D" parent="Foreground" unique_id=736938791]
+position = Vector2(1045, 696.56244)
+texture = ExtResource("9_njn5n")
+
+[node name="Player" parent="Foreground" unique_id=1672124461 instance=ExtResource("5_wykug")]
+z_index = 1
+position = Vector2(-2310, 295.43756)
+scale = Vector2(2.565, 2.565)
+SPEED = 200.0
+
+[node name="Entrance" type="Marker2D" parent="." unique_id=2121061980]
+position = Vector2(198, 770)
+
+[node name="SnowEffects" type="Node" parent="." unique_id=723047954]
+script = ExtResource("9_011mc")
+snow_overlay_scene = ExtResource("10_011mc")
+speed = 100.0
+direction = Vector2(-1, 1)
+
+[node name="Obstacle" parent="." unique_id=2016728792 instance=ExtResource("6_dg15s")]
+position = Vector2(2510, 107.99999)
+scale = Vector2(1, 12.24)
+
+[node name="Obstacle2" parent="." unique_id=1368791127 instance=ExtResource("6_dg15s")]
+position = Vector2(-85, -218)
+scale = Vector2(1, 12.24)

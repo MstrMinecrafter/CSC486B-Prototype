@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://c1mtuyic5xntc" path="res://root.gd" id="1_pq8q7"]
 [ext_resource type="PackedScene" uid="uid://c4oqq3hlqoa12" path="res://02_Levels/sewer.tscn" id="2_28aoi"]
 [ext_resource type="PackedScene" uid="uid://brc5otqug174t" path="res://02_Levels/Graveyard.tscn" id="2_jnlp7"]
+[ext_resource type="PackedScene" uid="uid://bnipal4t4d7yv" path="res://02_Levels/Snowstorm.tscn" id="2_l8v81"]
 [ext_resource type="PackedScene" uid="uid://cfa62kkiox2gm" path="res://02_Levels/Apartment.tscn" id="2_vvh5c"]
 
 [node name="Root" type="Node2D" unique_id=610993620]
 script = ExtResource("1_pq8q7")
 bg_parallax = 2.0
-levels = Array[PackedScene]([ExtResource("2_jnlp7"), ExtResource("2_28aoi"), ExtResource("2_vvh5c")])
+levels = Array[PackedScene]([ExtResource("2_l8v81"), ExtResource("2_jnlp7"), ExtResource("2_28aoi"), ExtResource("2_vvh5c")])
 tint_speed = 0.5
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=43225071]

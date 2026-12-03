@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://fhar5fqrerqd"]
+
+[ext_resource type="Texture2D" uid="uid://bg1h6xfneh2u3" path="res://00_Assets/final_level_sprites/snow spritesheet 50 by 50.png" id="1_gk5lx"]
+
+[node name="SnowOverlay" type="Sprite2D" unique_id=1492191698]
+z_index = 999
+z_as_relative = false
+texture = ExtResource("1_gk5lx")
