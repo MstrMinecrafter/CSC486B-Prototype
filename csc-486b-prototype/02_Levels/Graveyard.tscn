@@ -102,11 +102,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_15ipa"]
+[sub_resource type="Gradient" id="Gradient_t2ffc"]
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_t2ffc"]
-gradient = SubResource("Gradient_15ipa")
+gradient = SubResource("Gradient_t2ffc")
 fill_from = Vector2(0.9136364, 0)
 
 [node name="Level" type="Node2D" unique_id=1407382396]

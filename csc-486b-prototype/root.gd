@@ -24,7 +24,12 @@ func update_tint(delta: float):
 
 func _physics_process(delta: float) -> void:
 	cur_level.update(delta)
-	cam.position = player.position
+	if level_index == 1: #ik this is stupid but once again its last minute
+		cam.position = Vector2(0,0)
+		cam.zoom =  Vector2(1,1)
+	else:
+		cam.position = player.position
+		cam.zoom = Vector2(1.5,1.5)
 	update_tint(delta)
 
 func add_level():

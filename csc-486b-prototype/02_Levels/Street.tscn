@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://h2va4ldvqq3v"]
+
+[ext_resource type="Script" uid="uid://bc7uvf36u4nac" path="res://02_Levels/level.gd" id="1_tksqn"]
+[ext_resource type="Texture2D" uid="uid://b40c1n8m6vfcl" path="res://00_Assets/level_two_sprites/background.png" id="2_wtsji"]
+[ext_resource type="Script" uid="uid://2tg36q1uvuiw" path="res://02_Levels/moon.gd" id="3_3nda6"]
+[ext_resource type="PackedScene" uid="uid://iw0usquwya8u" path="res://03_Environment/wall.tscn" id="3_8efs8"]
+[ext_resource type="Texture2D" uid="uid://d3k06iuguc6k0" path="res://00_Assets/level_two_sprites/moon.png" id="3_l5smv"]
+[ext_resource type="Texture2D" uid="uid://v5geaqgtfhda" path="res://00_Assets/level_two_sprites/midground.png" id="3_uingv"]
+[ext_resource type="Texture2D" uid="uid://vnaimmqdoono" path="res://00_Assets/level_two_sprites/buildings.png" id="4_5u5yl"]
+[ext_resource type="Texture2D" uid="uid://b4f1t4j0g56hj" path="res://00_Assets/level_two_sprites/moon eye closed.png" id="4_en4yd"]
+[ext_resource type="Texture2D" uid="uid://c2hs2la0lild7" path="res://00_Assets/level_two_sprites/moon eye.png" id="5_3nda6"]
+[ext_resource type="PackedScene" uid="uid://rrgylns62haf" path="res://04_Animals/Player.tscn" id="5_5u5yl"]
+[ext_resource type="Texture2D" uid="uid://enfjjvmnfqxs" path="res://00_Assets/level_two_sprites/railings.png" id="5_gml2r"]
+[ext_resource type="Texture2D" uid="uid://fp5vuagl3w1" path="res://00_Assets/level_two_sprites/blendables.png" id="6_5u5yl"]
+[ext_resource type="PackedScene" uid="uid://d18ljrvjjr1gc" path="res://03_Environment/obstacle.tscn" id="6_gml2r"]
+[ext_resource type="Texture2D" uid="uid://bq1in0iam0lc6" path="res://00_Assets/level_two_sprites/moon eyeball.png" id="7_82cr5"]
+[ext_resource type="PackedScene" uid="uid://drbv26fbcjkxy" path="res://04_Animals/kitten.tscn" id="7_l5smv"]
+[ext_resource type="Texture2D" uid="uid://cxambu1mhyg4p" path="res://00_Assets/level_two_sprites/platform.png" id="8_l5smv"]
+[ext_resource type="Texture2D" uid="uid://bufe2kxuqw246" path="res://00_Assets/level_two_sprites/ladder.png" id="10_l3mse"]
+[ext_resource type="PackedScene" uid="uid://b2pxjqr41ni8" path="res://03_Environment/ladder.tscn" id="11_en4yd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_65sm4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_en4yd")
+}],
+"loop": 1,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_3nda6")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65sm4"]
+size = Vector2(72.5, 30)
+
+[sub_resource type="Curve2D" id="Curve2D_c5kom"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -2139.7737, -420.22644, 0, 0, 0, 0, -1777.5095, -417.81134, 0, 0, 0, 0, -1765.4341, 287.39624, 0, 0, 0, 0, 1267.9246, 287.39624)
+}
+point_count = 4
+
+[node name="Level" type="Node2D" unique_id=1407382396]
+script = ExtResource("1_tksqn")
+
+[node name="Background" type="Node" parent="." unique_id=228629515]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=2024734139]
+position = Vector2(7.999939, -13.000015)
+scale = Vector2(3.336579, 1.9613008)
+texture = ExtResource("2_wtsji")
+
+[node name="Moon" type="Node" parent="Background" unique_id=1327557999]
+script = ExtResource("3_3nda6")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background/Moon" unique_id=1964398258]
+position = Vector2(-3, -217)
+texture = ExtResource("3_l5smv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Background/Moon" unique_id=1215891983]
+position = Vector2(-13, -216)
+sprite_frames = SubResource("SpriteFrames_65sm4")
+animation = &"open"
+
+[node name="Eyeballs" type="Sprite2D" parent="Background/Moon" unique_id=1197608508]
+position = Vector2(-11, -216)
+texture = ExtResource("7_82cr5")
+
+[node name="Midground" type="Node" parent="." unique_id=1962280685]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Midground" unique_id=651281941]
+texture = ExtResource("3_uingv")
+
+[node name="Sprite2D" type="Sprite2D" parent="Midground" unique_id=1847436834]
+texture = ExtResource("4_5u5yl")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Midground" unique_id=110896118]
+texture = ExtResource("5_gml2r")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Midground" unique_id=2141823921]
+texture = ExtResource("6_5u5yl")
+
+[node name="Wall" parent="Midground" unique_id=1127716495 instance=ExtResource("3_8efs8")]
+position = Vector2(-208.00002, 211)
+scale = Vector2(7.175, 7.88)
+colcheck = "black"
+
+[node name="Wall2" parent="Midground" unique_id=507894359 instance=ExtResource("3_8efs8")]
+position = Vector2(248.99995, 226)
+scale = Vector2(9.085, 5.745)
+colcheck = "black"
+
+[node name="Wall3" parent="Midground" unique_id=1529949083 instance=ExtResource("3_8efs8")]
+position = Vector2(450, 232.415)
+scale = Vector2(12.05, 5.745)
+colcheck = "black"
+
+[node name="Wall4" parent="Midground" unique_id=550814942 instance=ExtResource("3_8efs8")]
+position = Vector2(343, 222.00002)
+scale = Vector2(5.755, 38.12)
+colcheck = "black"
+
+[node name="Foreground" type="Node" parent="." unique_id=1828279886]
+
+[node name="Exit" type="Area2D" parent="Foreground" unique_id=1794265350]
+position = Vector2(-407.73, 144)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Foreground/Exit" unique_id=1789815733]
+position = Vector2(1135.48, 86)
+shape = SubResource("RectangleShape2D_65sm4")
+
+[node name="Player" parent="Foreground" unique_id=2083418740 instance=ExtResource("5_5u5yl")]
+position = Vector2(135, 60)
+scale = Vector2(3, 3)
+
+[node name="Kitten" parent="Foreground" unique_id=243337083 instance=ExtResource("7_l5smv")]
+position = Vector2(209, 120)
+curve = SubResource("Curve2D_c5kom")
+
+[node name="Sprite2D" type="Sprite2D" parent="Foreground" unique_id=1914936547]
+texture = ExtResource("8_l5smv")
+
+[node name="Obstacle" parent="Foreground" unique_id=1549054043 instance=ExtResource("6_gml2r")]
+position = Vector2(-638, -42)
+scale = Vector2(0.48, 0.055)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Foreground" unique_id=1086094880]
+texture = ExtResource("10_l3mse")
+
+[node name="WallSlop" type="Node" parent="Foreground" unique_id=1529608648]
+
+[node name="Obstacle2" parent="Foreground/WallSlop" unique_id=1516947173 instance=ExtResource("6_gml2r")]
+position = Vector2(-12, 261)
+scale = Vector2(5.98, 1)
+
+[node name="Obstacle3" parent="Foreground/WallSlop" unique_id=27089619 instance=ExtResource("6_gml2r")]
+position = Vector2(-981, -549.00006)
+scale = Vector2(1, 10.66)
+
+[node name="Obstacle4" parent="Foreground/WallSlop" unique_id=441426159 instance=ExtResource("6_gml2r")]
+position = Vector2(983.9999, -504.00006)
+scale = Vector2(1, 10.66)
+
+[node name="ColorRect" type="ColorRect" parent="Foreground/WallSlop" unique_id=1177307700]
+offset_left = -1246.0
+offset_top = 249.0
+offset_right = 1358.0
+offset_bottom = 1040.0
+color = Color(0.26293245, 0.26293245, 0.26293245, 1)
+
+[node name="Entrance" type="Marker2D" parent="." unique_id=2121061980]
+position = Vector2(-710, -100)
+
+[node name="Ladder" parent="." unique_id=2082998493 instance=ExtResource("11_en4yd")]
+position = Vector2(-525, 115.000015)
+scale = Vector2(2.65, 15.9)
