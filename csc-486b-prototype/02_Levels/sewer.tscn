@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://drbv26fbcjkxy" path="res://04_Animals/kitten.tscn" id="7_pggof"]
 [ext_resource type="PackedScene" uid="uid://dngyig0abd1sr" path="res://04_Animals/Enemy.tscn" id="8_huto2"]
 [ext_resource type="Texture2D" uid="uid://ddsihs1we55fq" path="res://00_Assets/level_three_sprites/backgrounds/sewer midground.png" id="8_p011d"]
+[ext_resource type="PackedScene" uid="uid://b3ijbfru546ra" path="res://01_Source/climb_tutorial.tscn" id="13_7fffk"]
 [ext_resource type="Texture2D" uid="uid://dot818qjnr4ni" path="res://00_Assets/level_three_sprites/backgrounds/tunnel ladder.png" id="13_as4kl"]
 [ext_resource type="Texture2D" uid="uid://b7c5e1mopsoyc" path="res://00_Assets/level_three_sprites/backgrounds/upper ladder.png" id="14_gd04y"]
 [ext_resource type="Texture2D" uid="uid://c8otwkn1veqqj" path="res://00_Assets/level_three_sprites/backgrounds/walkables.png" id="15_t32kp"]
@@ -233,6 +234,7 @@ shape = SubResource("RectangleShape2D_65sm4")
 position = Vector2(21, 245)
 scale = Vector2(2, 2)
 CLIMB_SPEED = 300.0
+climb_tut = ExtResource("13_7fffk")
 
 [node name="Obstacle2" parent="Foreground" unique_id=921351730 instance=ExtResource("6_8icqo")]
 top_level = true

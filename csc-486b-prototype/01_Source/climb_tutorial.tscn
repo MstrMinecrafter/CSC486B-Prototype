@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b3ijbfru546ra"]
+
+[ext_resource type="Script" uid="uid://3ogg4t71i300" path="res://01_Source/climb_tutorial.gd" id="1_l3522"]
+[ext_resource type="Texture2D" uid="uid://djsd8lyowue3k" path="res://00_Assets/ui_sprites/keys/New Piskel-1.png (4).png" id="2_w8gc2"]
+[ext_resource type="Texture2D" uid="uid://cadtjwpve2omb" path="res://00_Assets/ui_sprites/keys/New Piskel-5.png (1).png" id="3_b1wkh"]
+[ext_resource type="Texture2D" uid="uid://dxv5bxlo2x2ih" path="res://00_Assets/ui_sprites/keys/New Piskel-9.png.png" id="4_733wf"]
+
+[node name="Tutorial" type="Node2D" unique_id=833248220]
+position = Vector2(0, -26.8)
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_l3522")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=579558264]
+offset_left = -92.0
+offset_top = -16.0
+offset_right = 92.0
+offset_bottom = 55.300003
+color = Color(0, 0, 0, 0.57254905)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=32494067]
+position = Vector2(-30.843735, 28.356247)
+scale = Vector2(1.6445314, 1.6445314)
+texture = ExtResource("2_w8gc2")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=25638066]
+position = Vector2(0.3125, 28.512497)
+scale = Vector2(1.6445314, 1.6445314)
+texture = ExtResource("3_b1wkh")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=102761082]
+position = Vector2(31, 28.512997)
+scale = Vector2(1.6445314, 1.6445314)
+texture = ExtResource("4_733wf")
+
+[node name="Label" type="Label" parent="." unique_id=451294406]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "CLIMB"
+horizontal_alignment = 1

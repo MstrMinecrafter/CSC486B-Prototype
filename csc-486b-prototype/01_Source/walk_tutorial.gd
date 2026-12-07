@@ -1,0 +1,2 @@
+extends Tutorial
+class_name WalkTutorial

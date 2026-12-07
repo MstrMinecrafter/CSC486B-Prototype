@@ -19,9 +19,23 @@ var climbing = false
 
 var freeze = false
 
+var tutorial: Tutorial
+
+@export var walk_tut: PackedScene
+@export var jump_tut: PackedScene
+@export var climb_tut: PackedScene
+
 func _ready() -> void:
 	add_to_group("player")
 	apply_colour()
+	if walk_tut:
+		add_tutorial(walk_tut)
+	elif climb_tut:
+		add_tutorial(climb_tut)
+
+func add_tutorial(tutorial_scene: PackedScene):
+	tutorial = tutorial_scene.instantiate()
+	add_child(tutorial)
 
 func apply_colour() -> void:
 	sprite.material.set_shader_parameter("add_colour", colour)
@@ -31,6 +45,8 @@ func update(delta: float):
 		return
 	detect_overlaps()
 	move(delta)
+	if tutorial != null and tutorial is WalkTutorial and tutorial.modulate.a == 0 and jump_tut != null:
+		add_tutorial(jump_tut)
 
 func die():
 	freeze = true
@@ -84,7 +100,8 @@ func climb() -> void:
 	if Input.is_action_pressed("ui_accept"):
 		vertical = -1
 	velocity.y = vertical * CLIMB_SPEED
-
+	if vertical != 0 and tutorial != null and tutorial is ClimbTutorial and tutorial.modulate.a == 1:
+			tutorial.fade()
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction > 0:
 			$Sprite2D.flip_h = false
@@ -107,8 +124,12 @@ func walk(delta: float) -> void:
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction > 0:
 			$Sprite2D.flip_h = false
+			if tutorial != null and tutorial is WalkTutorial and tutorial.modulate.a == 1:
+				tutorial.fade()
 	elif direction < 0:
 			$Sprite2D.flip_h = true
+			if tutorial != null and tutorial is WalkTutorial and tutorial.modulate.a == 1:
+				tutorial.fade()
 	if direction:
 		velocity.x = direction * SPEED
 		if is_on_floor():
@@ -122,4 +143,6 @@ func walk(delta: float) -> void:
 		velocity.y = -JUMP_VELOCITY
 		sprite.play("jump")
 		jump_player.play()
+		if tutorial != null and tutorial is JumpTutorial and tutorial.modulate.a == 1:
+			tutorial.fade()
 	

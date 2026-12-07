@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c7eped6brytdy"]
+
+[ext_resource type="Texture2D" uid="uid://d4h1pa8wv1lel" path="res://icon.svg" id="1_2nnll"]
+[ext_resource type="Script" uid="uid://dkhak418b2126" path="res://01_Source/tutorial.gd" id="1_kessc"]
+
+[node name="Tutorial" type="Node2D" unique_id=833248220]
+position = Vector2(0, -15.29)
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_kessc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=370110452]
+offset_left = -92.0
+offset_top = -16.0
+offset_right = 92.0
+offset_bottom = 76.0
+color = Color(0, 0, 0, 0.19215687)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=32494067]
+position = Vector2(1, 43)
+scale = Vector2(0.4140625, 0.4140625)
+texture = ExtResource("1_2nnll")
+
+[node name="Label" type="Label" parent="." unique_id=451294406]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Text"
+horizontal_alignment = 1

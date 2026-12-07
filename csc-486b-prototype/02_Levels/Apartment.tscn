@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://rrgylns62haf" path="res://04_Animals/Player.tscn" id="4_x0ipk"]
 [ext_resource type="PackedScene" uid="uid://d18ljrvjjr1gc" path="res://03_Environment/obstacle.tscn" id="5_jieqn"]
 [ext_resource type="Texture2D" uid="uid://c8r15q2aarfgu" path="res://00_Assets/level_one_sprites/props.png" id="5_x0ipk"]
+[ext_resource type="PackedScene" uid="uid://0pjup7ec00po" path="res://01_Source/walk_tutorial.tscn" id="6_78kxp"]
 [ext_resource type="Texture2D" uid="uid://bu4fip7l8a21b" path="res://00_Assets/level_one_sprites/tv.png" id="6_jieqn"]
+[ext_resource type="PackedScene" uid="uid://54j3o5tspyg5" path="res://01_Source/jump_tutorial.tscn" id="7_ah30o"]
 [ext_resource type="Texture2D" uid="uid://dvhi0ri8s6lbs" path="res://00_Assets/level_one_sprites/water_bowl.png" id="7_l5ex3"]
 [ext_resource type="Texture2D" uid="uid://cw686bs05w5yh" path="res://00_Assets/level_one_sprites/window.png" id="8_bxlv5"]
 [ext_resource type="Shader" uid="uid://b3iqdd5v45gky" path="res://01_Source/crt.gdshader" id="10_l5ex3"]
@@ -81,6 +83,8 @@ z_index = 999
 z_as_relative = false
 position = Vector2(113, 474)
 scale = Vector2(3, 3)
+walk_tut = ExtResource("6_78kxp")
+jump_tut = ExtResource("7_ah30o")
 
 [node name="Exit" type="Area2D" parent="Foreground" unique_id=1794265350]
 position = Vector2(-338, 62)

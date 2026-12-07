@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://0pjup7ec00po"]
+
+[ext_resource type="Script" uid="uid://c125sf61bsqt" path="res://01_Source/walk_tutorial.gd" id="1_4h6ox"]
+[ext_resource type="Texture2D" uid="uid://d1l0fapwa6v2o" path="res://00_Assets/ui_sprites/keys/New Piskel-2.png (3).png" id="2_g1yyq"]
+[ext_resource type="Texture2D" uid="uid://bx3cngaja2s8s" path="res://00_Assets/ui_sprites/keys/New Piskel-8.png.png" id="3_fqqos"]
+[ext_resource type="Texture2D" uid="uid://d2jh2p5ojshjs" path="res://00_Assets/ui_sprites/keys/New Piskel-4.png (1).png" id="4_onxke"]
+[ext_resource type="Texture2D" uid="uid://gwuyg7kr60tk" path="res://00_Assets/ui_sprites/keys/New Piskel-7.png.png" id="5_rppml"]
+
+[node name="Tutorial" type="Node2D" unique_id=833248220]
+position = Vector2(0, -26.8)
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_4h6ox")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=579558264]
+offset_left = -92.0
+offset_top = -16.0
+offset_right = 92.0
+offset_bottom = 55.300003
+color = Color(0, 0, 0, 0.57254905)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=32494067]
+position = Vector2(-61.84375, 24.15625)
+scale = Vector2(1.6445314, 1.6445314)
+texture = ExtResource("2_g1yyq")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=25638066]
+position = Vector2(-30.6875, 24.3125)
+scale = Vector2(1.6445314, 1.6445314)
+texture = ExtResource("3_fqqos")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=15494354]
+position = Vector2(29.46875, 24.46875)
+scale = Vector2(1.6445314, 1.6445314)
+texture = ExtResource("4_onxke")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=343559126]
+position = Vector2(60.625, 24.625)
+scale = Vector2(1.6445314, 1.6445314)
+texture = ExtResource("5_rppml")
+
+[node name="Label" type="Label" parent="." unique_id=451294406]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "WALK"
+horizontal_alignment = 1
