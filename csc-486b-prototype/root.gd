@@ -62,9 +62,6 @@ func add_level():
 	player = cur_level.player
 
 func inc_level():
-	if level_index == 0:
-		change_level(4)
-		return
 	if level_index == levels.size() - 1:
 		level_index = 0
 		toggle_title(true)

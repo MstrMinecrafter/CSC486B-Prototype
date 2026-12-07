@@ -14,10 +14,12 @@ var tint_time = 0.25
 @onready var video = get_node("../CanvasLayer/VideoStreamPlayer")
 var tint_fade_in = true
 
-var hospital_cutscene_time = 7.0
+var hospital_cutscene_time = 0.0
+var hospital_cutscene_start_time = 10.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	hospital_cutscene_time = hospital_cutscene_start_time
 	for x in range(0,20): #yes i know this is super hard coded and lame but im running late on time
 		for y in range(0,20):
 			var temp = snow_overlay_scene.instantiate()
@@ -44,11 +46,13 @@ func _process(delta: float) -> void:
 			if tint.color.a + step >= 1:
 				tint_fade_in = false
 				video.visible = true
+				hospital_cutscene_time -= delta
 			else:
 				tint.color.a += step
 		else:
 			tint.color.a -= delta * tint_time
-			hospital_cutscene_time -= delta
+	if hospital_cutscene_time != hospital_cutscene_start_time:
+		hospital_cutscene_time -= delta
 	if hospital_cutscene_time <= 0:
 		get_node("../..").inc_level()
 		get_node("..").queue_free()
