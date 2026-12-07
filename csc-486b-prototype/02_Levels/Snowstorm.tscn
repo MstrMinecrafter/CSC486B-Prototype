@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://fhar5fqrerqd" path="res://03_Environment/snow_overlay.tscn" id="10_011mc"]
 [ext_resource type="Script" uid="uid://bkgt4e1bei2cy" path="res://02_Levels/dying_kitten.gd" id="10_wykug"]
 [ext_resource type="VideoStream" uid="uid://c2gb8r0vlbn2x" path="res://00_Assets/final_level_sprites/final cutscene.ogv" id="13_dg15s"]
+[ext_resource type="Shader" uid="uid://b3iqdd5v45gky" path="res://01_Source/crt.gdshader" id="14_6dgq0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65sm4"]
 size = Vector2(33.865005, 30)
@@ -86,6 +87,9 @@ colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_65sm4"]
 gradient = SubResource("Gradient_011mc")
 fill_from = Vector2(0.9136364, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dksqq"]
+shader = ExtResource("14_6dgq0")
 
 [node name="Level" type="Node2D" unique_id=1407382396]
 script = ExtResource("1_hajlt")
@@ -239,3 +243,13 @@ offset_top = -589.0
 offset_right = 3294.0
 offset_bottom = 1861.0
 color = Color(1, 1, 1, 0)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1315129024]
+z_index = 7
+material = SubResource("ShaderMaterial_dksqq")
+offset_left = -1500.0
+offset_top = -1000.0
+offset_right = -348.14502
+offset_bottom = -352.0
+scale = Vector2(4.18, 4.18)
+metadata/_edit_lock_ = true

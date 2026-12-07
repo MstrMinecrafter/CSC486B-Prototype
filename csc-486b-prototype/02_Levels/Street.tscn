@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://cxambu1mhyg4p" path="res://00_Assets/level_two_sprites/platform.png" id="8_l5smv"]
 [ext_resource type="Texture2D" uid="uid://bufe2kxuqw246" path="res://00_Assets/level_two_sprites/ladder.png" id="10_l3mse"]
 [ext_resource type="PackedScene" uid="uid://b2pxjqr41ni8" path="res://03_Environment/ladder.tscn" id="11_en4yd"]
+[ext_resource type="Shader" uid="uid://b3iqdd5v45gky" path="res://01_Source/crt.gdshader" id="19_ka1kd"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_65sm4"]
 animations = [{
@@ -46,6 +47,9 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -2139.7737, -420.22644, 0, 0, 0, 0, -1777.5095, -417.81134, 0, 0, 0, 0, -1765.4341, 287.39624, 0, 0, 0, 0, 1267.9246, 287.39624)
 }
 point_count = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c6cxm"]
+shader = ExtResource("19_ka1kd")
 
 [node name="Level" type="Node2D" unique_id=1407382396]
 script = ExtResource("1_tksqn")
@@ -123,6 +127,7 @@ scale = Vector2(3, 3)
 [node name="Kitten" parent="Foreground" unique_id=243337083 instance=ExtResource("7_l5smv")]
 position = Vector2(209, 120)
 curve = SubResource("Curve2D_c5kom")
+speed = 1000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="Foreground" unique_id=1914936547]
 texture = ExtResource("8_l5smv")
@@ -161,3 +166,13 @@ position = Vector2(-710, -100)
 [node name="Ladder" parent="." unique_id=2082998493 instance=ExtResource("11_en4yd")]
 position = Vector2(-525, 115.000015)
 scale = Vector2(2.65, 15.9)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=377983403]
+z_index = 7
+material = SubResource("ShaderMaterial_c6cxm")
+offset_left = -1500.0
+offset_top = -1000.0
+offset_right = -348.14502
+offset_bottom = -352.0
+scale = Vector2(4.18, 4.18)
+metadata/_edit_lock_ = true

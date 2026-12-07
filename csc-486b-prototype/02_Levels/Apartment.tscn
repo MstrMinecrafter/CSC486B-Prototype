@@ -77,6 +77,7 @@ color = Color(0.3529412, 0.16862746, 0.09803922, 1)
 position = Vector2(446, 546)
 curve = SubResource("Curve2D_l5ex3")
 speed = 1000.0
+wait_time = 4.0
 
 [node name="Player" parent="Foreground" unique_id=2083418740 instance=ExtResource("4_x0ipk")]
 z_index = 999
@@ -190,6 +191,9 @@ position = Vector2(467, 499)
 [node name="ColorRect" type="ColorRect" parent="." unique_id=840337537]
 z_index = 7
 material = SubResource("ShaderMaterial_1vivr")
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_left = -315.87
+offset_top = -195.245
+offset_right = 835.985
+offset_bottom = 452.755
+scale = Vector2(1.975, 1.975)
 metadata/_edit_lock_ = true

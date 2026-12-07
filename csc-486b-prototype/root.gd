@@ -27,6 +27,9 @@ func _physics_process(delta: float) -> void:
 	if level_index == 1: #ik this is stupid but once again its last minute
 		cam.position = Vector2(0,0)
 		cam.zoom =  Vector2(1,1)
+	elif level_index == 0:
+		cam.position = player.position
+		cam.zoom = Vector2(2.5,2.5)
 	else:
 		cam.position = player.position
 		cam.zoom = Vector2(1.5,1.5)

@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bd72dmt6h6pk7" path="res://03_Environment/skull.tscn" id="13_o6ytw"]
 [ext_resource type="PackedScene" uid="uid://dvuiwm8s35gv5" path="res://04_Animals/RitualWolf.tscn" id="14_1pv72"]
 [ext_resource type="PackedScene" uid="uid://crdkquu7ql5gk" path="res://03_Environment/colour_changer.tscn" id="17_jh7tw"]
+[ext_resource type="Shader" uid="uid://b3iqdd5v45gky" path="res://01_Source/crt.gdshader" id="19_nwlae"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2hctx"]
 texture = ExtResource("3_ncxe3")
@@ -102,12 +103,15 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_t2ffc"]
+[sub_resource type="Gradient" id="Gradient_n8npb"]
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_t2ffc"]
-gradient = SubResource("Gradient_t2ffc")
+gradient = SubResource("Gradient_n8npb")
 fill_from = Vector2(0.9136364, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kf4xy"]
+shader = ExtResource("19_nwlae")
 
 [node name="Level" type="Node2D" unique_id=1407382396]
 script = ExtResource("1_gagp1")
@@ -259,3 +263,13 @@ z_index = 4096
 position = Vector2(1867.0001, -49.999996)
 scale = Vector2(-10.391, 25.141)
 texture = SubResource("GradientTexture2D_t2ffc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=870554535]
+z_index = 7
+material = SubResource("ShaderMaterial_kf4xy")
+offset_left = -1537.685
+offset_top = -1000.0
+offset_right = -385.83008
+offset_bottom = -352.0
+scale = Vector2(4.18, 4.18)
+metadata/_edit_lock_ = true
