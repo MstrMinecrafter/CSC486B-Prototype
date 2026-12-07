@@ -92,4 +92,5 @@ stream = ExtResource("5_72qjy")
 [node name="Wall" parent="." unique_id=1127716495 instance=ExtResource("9_72qjy")]
 position = Vector2(-13.015, 41.75)
 scale = Vector2(11.135, 4.39)
+colour = Color(0.53333336, 0, 0.08235294, 1)
 colcheck = "red"
