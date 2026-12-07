@@ -2,6 +2,7 @@ extends Node2D
 class_name Root
 @onready var cam = $Camera2D
 @onready var tint = $Camera2D/Tint
+@onready var title = $Title
 @export var bg_parallax: float
 @export var levels: Array[PackedScene]
 var level_index = 0
@@ -10,10 +11,23 @@ var player: Player
 @export var tint_speed: float
 signal tint_complete
 
+var title_active = true
 
-# Called when the node enters the scene tree for the first time.
+func toggle_title(on: bool):
+	if on:
+		cam.position = Vector2(0,0)
+		cam.zoom =  Vector2(1.5,1.5)
+		title.get_node("AnimatedSprite2D").play("default")
+		title.get_node("AnimatedSprite2D").frame = 0
+		title.visible = true
+		title_active = true
+	else:
+		add_level()
+		title.visible = false
+		title_active = false
+
 func _ready() -> void:
-	add_level()
+	toggle_title(true)
 
 func update_tint(delta: float):
 	if tint.color.a > 0 and tint.color.a < 1:
@@ -22,12 +36,18 @@ func update_tint(delta: float):
 		tint_complete.emit()
 		tint.color.a = 0
 
+func _input(event: InputEvent) -> void:
+	if title_active and (event is InputEventKey or event is InputEventMouseButton):
+		toggle_title(false)
+
 func _physics_process(delta: float) -> void:
+	if title_active:
+		return
 	cur_level.update(delta)
 	if level_index == 1: #ik this is stupid but once again its last minute
 		cam.position = Vector2(0,0)
 		cam.zoom =  Vector2(1,1)
-	elif level_index == 0:
+	elif level_index == 4:
 		cam.position = player.position
 		cam.zoom = Vector2(2.5,2.5)
 	else:
@@ -42,6 +62,13 @@ func add_level():
 	player = cur_level.player
 
 func inc_level():
+	if level_index == 0:
+		change_level(4)
+		return
+	if level_index == levels.size() - 1:
+		level_index = 0
+		toggle_title(true)
+		return
 	change_level(level_index + 1)
 
 func change_level(level_index: int):

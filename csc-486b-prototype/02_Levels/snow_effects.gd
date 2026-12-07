@@ -14,6 +14,8 @@ var tint_time = 0.25
 @onready var video = get_node("../CanvasLayer/VideoStreamPlayer")
 var tint_fade_in = true
 
+var hospital_cutscene_time = 7.0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for x in range(0,20): #yes i know this is super hard coded and lame but im running late on time
@@ -46,3 +48,7 @@ func _process(delta: float) -> void:
 				tint.color.a += step
 		else:
 			tint.color.a -= delta * tint_time
+			hospital_cutscene_time -= delta
+	if hospital_cutscene_time <= 0:
+		get_node("../..").inc_level()
+		get_node("..").queue_free()
