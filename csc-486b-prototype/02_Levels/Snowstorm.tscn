@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://ciswkg34cqa6y" path="res://00_Assets/final_level_sprites/foreground fence.png" id="9_njn5n"]
 [ext_resource type="PackedScene" uid="uid://fhar5fqrerqd" path="res://03_Environment/snow_overlay.tscn" id="10_011mc"]
 [ext_resource type="Script" uid="uid://bkgt4e1bei2cy" path="res://02_Levels/dying_kitten.gd" id="10_wykug"]
+[ext_resource type="VideoStream" uid="uid://c2gb8r0vlbn2x" path="res://00_Assets/final_level_sprites/final cutscene.ogv" id="13_dg15s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65sm4"]
 size = Vector2(33.865005, 30)
@@ -217,3 +218,28 @@ z_index = 4096
 position = Vector2(2625, 299)
 scale = Vector2(-10.391, 25.141)
 texture = SubResource("GradientTexture2D_65sm4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=850766661]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer" unique_id=885946276]
+visible = false
+z_index = 1000
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("13_dg15s")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Tint" type="ColorRect" parent="CanvasLayer" unique_id=583528304]
+z_index = 4096
+z_as_relative = false
+offset_left = -689.0
+offset_top = -589.0
+offset_right = 3294.0
+offset_bottom = 1861.0
+color = Color(1, 1, 1, 0)
