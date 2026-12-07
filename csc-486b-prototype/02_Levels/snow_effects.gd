@@ -9,15 +9,15 @@ var snowshift: float = 0.0
 var time_since_start = 0.0
 var white_time = 8.0
 
-var tint_time = 1.0
+var tint_time = 0.25
 @onready var tint = get_node("../CanvasLayer/Tint")
 @onready var video = get_node("../CanvasLayer/VideoStreamPlayer")
 var tint_fade_in = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	for x in range(0,100): #yes i know this is super hard coded and lame but im running late on time
-		for y in range(0,100):
+	for x in range(0,20): #yes i know this is super hard coded and lame but im running late on time
+		for y in range(0,20):
 			var temp = snow_overlay_scene.instantiate()
 			add_child(temp)
 
@@ -30,11 +30,11 @@ func _process(delta: float) -> void:
 	player.sprite.material.set_shader_parameter("add_colour", Color.from_rgba8(219,246,250,255) * min(1,time_since_start/white_time))
 	
 	snowshift += delta * speed
-	for i in range(0,10000):
-		var x = floor(i/100.0)
-		var y = i % 100
+	for i in range(0,400):
+		var x = floor(i/20.0)
+		var y = i % 20
 		var temp = get_child(i)
-		temp.position = Vector2(x * 40, y * 40 - 1000) + direction * (fmod(snowshift,40))
+		temp.position = Vector2(x * 120, y * 120 - 400) + direction * (fmod(snowshift,120))
 	
 	if tint.color.a > 0:
 		if tint_fade_in:

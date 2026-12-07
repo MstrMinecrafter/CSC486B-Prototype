@@ -18,7 +18,7 @@ func restart_dying_anim():
 		started = false
 		speed_scale = 0.3
 	blink_count += 1
-	if blink_count < 3:
+	if blink_count < 4:
 		restart_dying_anim()
 	else:
 		stop()

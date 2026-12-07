@@ -5,4 +5,5 @@
 [node name="SnowOverlay" type="Sprite2D" unique_id=1492191698]
 z_index = 999
 z_as_relative = false
+scale = Vector2(3, 3)
 texture = ExtResource("1_gk5lx")

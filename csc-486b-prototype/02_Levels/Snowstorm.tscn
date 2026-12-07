@@ -125,6 +125,18 @@ texture = ExtResource("3_hajlt")
 position = Vector2(2554, 689.56244)
 texture = ExtResource("3_hajlt")
 
+[node name="ForegroundFence2" type="Sprite2D" parent="Background" unique_id=1867810011]
+position = Vector2(1417, 694)
+texture = ExtResource("9_njn5n")
+
+[node name="ForegroundFence3" type="Sprite2D" parent="Background" unique_id=1595351224]
+position = Vector2(1691, 694)
+texture = ExtResource("9_njn5n")
+
+[node name="ForegroundFence4" type="Sprite2D" parent="Background" unique_id=736938791]
+position = Vector2(1966, 694)
+texture = ExtResource("9_njn5n")
+
 [node name="Midground" type="Node" parent="." unique_id=1962280685]
 
 [node name="WalkableSnow" type="Sprite2D" parent="Midground" unique_id=1286361837]
@@ -157,22 +169,6 @@ shape = SubResource("RectangleShape2D_65sm4")
 position = Vector2(2863, 474.56244)
 curve = SubResource("Curve2D_c5kom")
 speed = 800.0
-
-[node name="ForegroundFence" type="Sprite2D" parent="Foreground" unique_id=1916911113]
-position = Vector2(223, 696.56244)
-texture = ExtResource("9_njn5n")
-
-[node name="ForegroundFence2" type="Sprite2D" parent="Foreground" unique_id=1867810011]
-position = Vector2(496, 696.56244)
-texture = ExtResource("9_njn5n")
-
-[node name="ForegroundFence3" type="Sprite2D" parent="Foreground" unique_id=1595351224]
-position = Vector2(770, 696.56244)
-texture = ExtResource("9_njn5n")
-
-[node name="ForegroundFence4" type="Sprite2D" parent="Foreground" unique_id=736938791]
-position = Vector2(1045, 696.56244)
-texture = ExtResource("9_njn5n")
 
 [node name="Player" parent="Foreground" unique_id=1672124461 instance=ExtResource("5_wykug")]
 z_index = 1
